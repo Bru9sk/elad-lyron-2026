@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elad Lyron · Bar-Mitzvah · Men in Black</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --black: #050505;
+  --deep: #0a0a0a;
+  --dark: #111111;
+  --card: #161616;
+  --border: #252525;
+  --silver: #8a8a8a;
+  --light-silver: #c0c0c0;
+  --white: #f0f0f0;
+  --pure: #ffffff;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --neon: #4af2a1;
+  --neon-dim: rgba(74,242,161,0.15);
+  --red: #e03030;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-ui: 'Rajdhani', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: default;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+/* ============================================================
+   SCANLINE OVERLAY
+============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ============================================================
+   HEADER / NAV
+============================================================ */
+#header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 70px;
+  background: rgba(5,5,5,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.1);
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo-text span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: var(--pure);
+}
+.logo-text span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.nav-link {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+  padding: 6px 14px;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 14px; right: 14px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.nav-link:hover, .nav-link.active { color: var(--pure); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  margin-left: 20px;
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--silver);
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.lang-btn:hover, .lang-btn.active {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 70px 0 0 0;
+  background: rgba(5,5,5,0.97);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+}
+
+/* ============================================================
+   PAGES (sections)
+============================================================ */
+.page { display: none; min-height: 100vh; padding-top: 70px; }
+.page.active { display: block; }
+
+/* ============================================================
+   HOME HERO
+============================================================ */
+.hero {
+  position: relative;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(74,242,161,0.04) 0%, transparent 50%),
+    var(--black);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 2rem;
+}
+.hero-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--neon);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.hero-badge::before, .hero-badge::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--neon);
+  opacity: 0.6;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  color: var(--pure);
+  margin-bottom: 0.5rem;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  font-style: italic;
+  color: var(--silver);
+  letter-spacing: 0.15em;
+  margin-bottom: 2.5rem;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hero-meta-item {
+  text-align: center;
+}
+.hero-meta-item .label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.hero-meta-item .value {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--light-silver);
+}
+.hero-sep { width: 1px; height: 40px; background: var(--border); }
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+.hero-scroll span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--silver);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollpulse 2s ease-in-out infinite;
+}
+@keyframes scrollpulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ============================================================
+   SECTION COMMON
+============================================================ */
+.section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.section-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(201,168,76,0.1);
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+.section-titles {}
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--pure);
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  margin: 2rem 0;
+  opacity: 0.3;
+}
+
+/* ============================================================
+   TABS (Home)
+============================================================ */
+.tabs-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver);
+  padding: 12px 20px;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn::before {
+  content: attr(data-index);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--gold);
+  margin-right: 8px;
+  opacity: 0.7;
+}
+.tab-btn:hover { color: var(--white); }
+.tab-btn.active {
+  color: var(--pure);
+  border-bottom-color: var(--gold);
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* ============================================================
+   GALLERY GRID
+============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+.gallery-grid.masonry {
+  columns: 3;
+  gap: 6px;
+  display: block;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+}
+.gallery-grid:not(.masonry) .gallery-item {
+  aspect-ratio: 4/3;
+}
+.gallery-grid.masonry .gallery-item {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+.gallery-item img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s;
+  filter: grayscale(20%);
+}
+.gallery-item:hover img {
+  transform: scale(1.06);
+  filter: grayscale(0%);
+}
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-item-overlay span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+
+/* ============================================================
+   HIGHLIGHTS SECTION
+============================================================ */
+.highlights-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.highlights-intro .hl-main {
+  grid-row: span 2;
+  aspect-ratio: 3/4;
+}
+.highlights-intro .hl-side {
+  aspect-ratio: 3/2;
+}
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.highlights-strip .gallery-item {
+  aspect-ratio: 4/3;
+}
+
+/* ============================================================
+   INNER PAGE HERO (family/birthday/guests)
+============================================================ */
+.inner-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 70vh;
+}
+.inner-hero-img {
+  position: relative;
+  overflow: hidden;
+}
+.inner-hero-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--black));
+}
+.inner-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3rem;
+  background: var(--black);
+  position: relative;
+}
+.inner-hero-text::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+.page-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--neon);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--pure);
+  margin-bottom: 1.5rem;
+}
+.page-text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--silver);
+  font-style: italic;
+}
+.page-text strong {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ============================================================
+   AGENT CARD (decorative)
+============================================================ */
+.agent-card {
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  position: relative;
+  background: var(--card);
+  max-width: 340px;
+}
+.agent-card::before {
+  content: 'CLASSIFIED';
+  position: absolute;
+  top: -8px; left: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  background: var(--card);
+  color: var(--red);
+  padding: 0 8px;
+}
+.agent-card-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.agent-card-row:last-child { margin-bottom: 0; }
+.ac-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.ac-value {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--pure);
+}
+
+/* ============================================================
+   LIGHTBOX
+============================================================ */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+.lightbox-inner img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  width: auto;
+  height: auto;
+}
+.lb-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--silver);
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.lb-close:hover { color: var(--white); border-color: var(--white); }
+.lb-nav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: var(--silver);
+  padding: 12px;
+  transition: color 0.2s;
+}
+.lb-nav:hover { color: var(--gold); }
+.lb-prev { left: -50px; }
+.lb-next { right: -50px; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--deep);
+  padding: 4rem 2rem 2rem;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+.footer-desc {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--silver);
+  line-height: 1.7;
+}
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.footer-links a {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-links a .icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--border);
+}
+.footer-bottom p span { color: var(--gold); }
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-in {
+  animation: fadeInUp 0.7s ease forwards;
+  opacity: 0;
+}
+.anim-in:nth-child(1) { animation-delay: 0.1s; }
+.anim-in:nth-child(2) { animation-delay: 0.2s; }
+.anim-in:nth-child(3) { animation-delay: 0.3s; }
+.anim-in:nth-child(4) { animation-delay: 0.4s; }
+.anim-in:nth-child(5) { animation-delay: 0.5s; }
+.anim-in:nth-child(6) { animation-delay: 0.6s; }
+.anim-in:nth-child(7) { animation-delay: 0.7s; }
+.anim-in:nth-child(8) { animation-delay: 0.8s; }
+
+/* glitch animation for hero title */
+@keyframes glitch {
+  0%, 94%, 100% { clip-path: none; transform: none; }
+  95% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translateX(-4px); }
+  96% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translateX(4px); }
+  97% { clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); transform: translateX(-2px); }
+  98% { clip-path: none; transform: none; }
+}
+.hero-title {
+  animation: glitch 8s ease-in-out infinite;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .inner-hero { grid-template-columns: 1fr; }
+  .inner-hero-img { min-height: 50vw; }
+  .inner-hero-img::after { background: linear-gradient(to top, var(--black) 0%, transparent 60%); }
+  .inner-hero-text { padding: 2rem 1.5rem; }
+  .inner-hero-text::before { display: none; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .gallery-grid.masonry { columns: 2; }
+  .highlights-intro { grid-template-columns: 1fr; }
+  .highlights-intro .hl-main { grid-row: auto; aspect-ratio: 4/3; }
+  .highlights-strip { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: 3.5rem; }
+  .hero-meta { gap: 1rem; }
+  .hero-sep { display: none; }
+  .tabs-nav { gap: 0; }
+  .tab-btn { padding: 10px 14px; font-size: 0.65rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid.masonry { columns: 1; }
+  .highlights-strip { grid-template-columns: 1fr; }
+  .lb-prev { left: -30px; }
+  .lb-next { right: -30px; }
+  .section { padding: 3rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="header">
+  <div class="logo-wrap">
+    <img class="logo-img" src="https://i.ibb.co/7x9bYQNq/B002.png" alt="Logo Bru9sk Films" onerror="this.style.display='none'">
+    <div class="logo-text">
+      <span>Bru9sk Films</span>
+      <span data-i18n="logo-tag">Photography & Cinema</span>
+    </div>
+  </div>
+  <nav id="main-nav">
+    <a class="nav-link active" href="#" data-page="home" data-i18n="nav-home">Home</a>
+    <a class="nav-link" href="#" data-page="familia" data-i18n="nav-family">Família</a>
+    <a class="nav-link" href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
+    <a class="nav-link" href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
+  </nav>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="pt">PT</button>
+    <button class="lang-btn" data-lang="fr">FR</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a class="nav-link" href="#" data-page="home" data-i18n="nav-home">Home</a>
+  <a class="nav-link" href="#" data-page="familia" data-i18n="nav-family">Família</a>
+  <a class="nav-link" href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
+  <a class="nav-link" href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
+</div>
+
+<!-- ============================================================
+     HOME PAGE
+============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge anim-in">
+        <span data-i18n="hero-badge">Authorized & Certified · MIB Senior Agent</span>
+      </div>
+      <h1 class="hero-title anim-in">ELAD<br><span class="gold">LYRON</span></h1>
+      <p class="hero-subtitle anim-in" data-i18n="hero-subtitle">Bar-Mitzvah · Men in Black · 18 Avril 2026</p>
+      <div class="hero-meta anim-in">
+        <div class="hero-meta-item">
+          <span class="label" data-i18n="hero-label-event">Event</span>
+          <span class="value" data-i18n="hero-val-event">Bar-Mitzvah</span>
+        </div>
+        <div class="hero-sep"></div>
+        <div class="hero-meta-item">
+          <span class="label" data-i18n="hero-label-theme">Theme</span>
+          <span class="value">Men in Black</span>
+        </div>
+        <div class="hero-sep"></div>
+        <div class="hero-meta-item">
+          <span class="label" data-i18n="hero-label-date">Date</span>
+          <span class="value">18.04.2026</span>
+        </div>
+        <div class="hero-sep"></div>
+        <div class="hero-meta-item">
+          <span class="label" data-i18n="hero-label-local">Venue</span>
+          <span class="value">Liège</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span data-i18n="scroll">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-titles">
+        <p class="section-tag" data-i18n="highlights-tag">Gallery · Best Shots</p>
+        <h2 class="section-title" data-i18n="highlights-title">Destaques</h2>
+      </div>
+    </div>
+
+    <div class="highlights-intro">
+      <div class="gallery-item hl-main" data-lb="https://i.ibb.co/JMdmwTv/photo.jpg">
+        <img src="https://i.ibb.co/JMdmwTv/photo.jpg" alt="Destaque 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%221000%22><rect fill=%22%23111%22 width=%22800%22 height=%221000%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-size=%2218%22>Photo</text></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+      <div class="gallery-item hl-side" data-lb="https://i.ibb.co/r2WYBs2w/photo.jpg">
+        <img src="https://i.ibb.co/r2WYBs2w/photo.jpg" alt="Destaque 2" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+      <div class="gallery-item hl-side" data-lb="https://i.ibb.co/FkT8yfwp/photo.jpg">
+        <img src="https://i.ibb.co/FkT8yfwp/photo.jpg" alt="Destaque 3" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+    </div>
+    <div class="highlights-strip" style="margin-top:2px">
+      <div class="gallery-item" data-lb="https://i.ibb.co/RkBMnZYB/photo.jpg">
+        <img src="https://i.ibb.co/RkBMnZYB/photo.jpg" alt="Destaque 4" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+      <div class="gallery-item" data-lb="https://i.ibb.co/0pJmrD3C/photo.jpg">
+        <img src="https://i.ibb.co/0pJmrD3C/photo.jpg" alt="Destaque 5" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+      <div class="gallery-item" data-lb="https://i.ibb.co/RkMtCKzd/photo.jpg">
+        <img src="https://i.ibb.co/RkMtCKzd/photo.jpg" alt="Destaque 6" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+    </div>
+    <!-- Additional highlight -->
+    <div style="margin-top:2px">
+      <div class="gallery-item" style="aspect-ratio:21/6" data-lb="https://i.ibb.co/n54ZFpd/photo.jpg">
+        <img src="https://i.ibb.co/n54ZFpd/photo.jpg" alt="Destaque 7" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221400%22 height=%22400%22><rect fill=%22%23161616%22 width=%221400%22 height=%22400%22/></svg>'">
+        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Gallery -->
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-titles">
+        <p class="section-tag" data-i18n="gallery-tag">All Moments · Captured</p>
+        <h2 class="section-title" data-i18n="gallery-title">Galeria Completa</h2>
+      </div>
+    </div>
+
+    <div class="tabs-nav" id="home-tabs">
+      <button class="tab-btn active" data-tab="tab-familia" data-index="01" data-i18n="nav-family">Família</button>
+      <button class="tab-btn" data-tab="tab-recepcao" data-index="02" data-i18n="tab-reception">Recepção</button>
+      <button class="tab-btn" data-tab="tab-convidados" data-index="03" data-i18n="nav-guests">Convidados</button>
+      <button class="tab-btn" data-tab="tab-discurso" data-index="04" data-i18n="tab-speech">Discurso</button>
+      <button class="tab-btn" data-tab="tab-pista" data-index="05" data-i18n="tab-dance">Pista de Dança</button>
+      <button class="tab-btn" data-tab="tab-decoracao" data-index="06" data-i18n="tab-decor">Decoração</button>
+    </div>
+
+    <!-- TAB: Família -->
+    <div class="tab-pane active" id="tab-familia">
+      <div class="gallery-grid" data-gallery="familia">
+        <!-- Photos from https://ibb.co/album/XZxWyb -->
+        <div class="gallery-item" data-lb="https://i.ibb.co/Xr3dBNj3/Familia001.png">
+          <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22monospace%22 font-size=%2214%22>Família</text></svg>'">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+        <!-- Placeholders — replace src with actual album URLs -->
+        <div class="gallery-item" data-lb="REPLACE_FAMILIA_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_FAMILIA_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_FAMILIA_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_FAMILIA_5">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 5" loading="lazy">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_FAMILIA_6">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 6" loading="lazy">
+          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Recepção -->
+    <div class="tab-pane" id="tab-recepcao">
+      <div class="gallery-grid" data-gallery="recepcao">
+        <!-- Photos from https://ibb.co/album/GsCf42 -->
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_1">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Recepção</text></svg>" alt="Recepção 1" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_5">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 5" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_6">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 6" loading="lazy">
+          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Convidados -->
+    <div class="tab-pane" id="tab-convidados">
+      <div class="gallery-grid" data-gallery="convidados">
+        <!-- Photos from https://ibb.co/album/tLWG71 -->
+        <div class="gallery-item" data-lb="https://i.ibb.co/v6JWnDsb/Convidados023.jpg">
+          <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22monospace%22 font-size=%2213%22>Convidados</text></svg>'">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_5">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 5" loading="lazy">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_6">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 6" loading="lazy">
+          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Discurso -->
+    <div class="tab-pane" id="tab-discurso">
+      <div class="gallery-grid" data-gallery="discurso">
+        <!-- Photos from https://ibb.co/album/BzfWhJ -->
+        <div class="gallery-item" data-lb="REPLACE_DISCURSO_1">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Discurso</text></svg>" alt="Discurso 1" loading="lazy">
+          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DISCURSO_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DISCURSO_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DISCURSO_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Pista de Dança -->
+    <div class="tab-pane" id="tab-pista">
+      <div class="gallery-grid" data-gallery="pista">
+        <!-- Photos from https://ibb.co/album/SJYY7K -->
+        <div class="gallery-item" data-lb="REPLACE_PISTA_1">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Pista de Dança</text></svg>" alt="Pista 1" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_PISTA_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_PISTA_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_PISTA_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_PISTA_5">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 5" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_PISTA_6">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 6" loading="lazy">
+          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Decoração -->
+    <div class="tab-pane" id="tab-decoracao">
+      <div class="gallery-grid" data-gallery="decoracao">
+        <!-- Photos from https://ibb.co/album/wc37kN -->
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_1">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Decoração</text></svg>" alt="Decoração 1" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_2">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 2" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_3">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 3" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_4">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 4" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_5">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 5" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+        <div class="gallery-item" data-lb="REPLACE_DECORACAO_6">
+          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 6" loading="lazy">
+          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end page-home -->
+
+<!-- ============================================================
+     FAMÍLIA PAGE
+============================================================ -->
+<div class="page" id="page-familia">
+  <div class="inner-hero">
+    <div class="inner-hero-img">
+      <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
+    </div>
+    <div class="inner-hero-text">
+      <p class="page-tag" data-i18n="family-tag">· Chapter 01 · Family</p>
+      <h1 class="page-title" data-i18n="family-title">Família</h1>
+      <p class="page-text" data-i18n="family-text">
+        A família é o <strong>alicerce invisível</strong> que sustenta cada sorriso, cada lágrima e cada celebração. Neste dia tão especial, cada abraço carregou décadas de amor construído em silêncio — nas manhãs corridas, nas noites de carinho, nas histórias contadas à mesa. A família não precisa de palavras para se fazer sentir. <strong>Ela simplesmente está lá.</strong> E é exatamente esse amor incondicional que transformou esta noite numa memória que atravessará gerações.
+      </p>
+      <div class="agent-card">
+        <div class="agent-card-row">
+          <span class="ac-label" data-i18n="ac-event">Event</span>
+          <span class="ac-value">Bar-Mitzvah · 13 Anos</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label" data-i18n="ac-date">Date</span>
+          <span class="ac-value">18 Avril 2026</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label" data-i18n="ac-venue">Venue</span>
+          <span class="ac-value">Salle des Waides · Liège</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-titles">
+        <p class="section-tag" data-i18n="family-gallery-tag">Family Photos</p>
+        <h2 class="section-title" data-i18n="family-gallery-title">Momentos em Família</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-lb="https://i.ibb.co/Xr3dBNj3/Familia001.png">
+        <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P2">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P3">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P4">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P5">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P6">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P7">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P8">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end page-familia -->
+
+<!-- ============================================================
+     ANIVERSARIANTE PAGE
+============================================================ -->
+<div class="page" id="page-aniversariante">
+  <div class="inner-hero">
+    <div class="inner-hero-img">
+      <img src="https://i.ibb.co/yBx2njbW/IMG-1291.jpg" alt="Elad Lyron" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
+    </div>
+    <div class="inner-hero-text">
+      <p class="page-tag" data-i18n="birthday-tag">· Chapter 02 · The Agent</p>
+      <h1 class="page-title">Elad<br>Lyron</h1>
+      <p class="page-text" data-i18n="birthday-text">
+        Há momentos na vida que <strong>marcam o fim de uma era e o início de outra</strong>. Aos 13 anos, Elad Lyron chegou à sua Bar-Mitzvah com o porte de quem já carrega o mundo nos ombros — e a leveza de quem ainda tem toda a vida pela frente. Com elegância e charme dignos de um verdadeiro agente do MIB, ele foi o protagonista de uma noite inesquecível. <strong>O centro de tudo.</strong> A estrela que nunca precisou de holofotes para brilhar.
+      </p>
+      <div class="agent-card">
+        <div class="agent-card-row">
+          <span class="ac-label">Agent</span>
+          <span class="ac-value">Elad-Lyron Carlos Da Silva</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label" data-i18n="ac-rank">Rank</span>
+          <span class="ac-value">13 Ans · Senior Agent</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label">Status</span>
+          <span class="ac-value" style="color:var(--neon)">● AUTHORIZED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-titles">
+        <p class="section-tag" data-i18n="birthday-gallery-tag">Birthday · The Protagonist</p>
+        <h2 class="section-title" data-i18n="birthday-gallery-title">O Aniversariante</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-lb="https://i.ibb.co/yBx2njbW/IMG-1291.jpg">
+        <img src="https://i.ibb.co/yBx2njbW/IMG-1291.jpg" alt="Elad 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_2">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_3">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_4">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_5">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_6">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_7">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_ANIV_8">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end page-aniversariante -->
+
+<!-- ============================================================
+     CONVIDADOS PAGE
+============================================================ -->
+<div class="page" id="page-convidados">
+  <div class="inner-hero">
+    <div class="inner-hero-img">
+      <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
+    </div>
+    <div class="inner-hero-text">
+      <p class="page-tag" data-i18n="guests-tag">· Chapter 03 · The Squad</p>
+      <h1 class="page-title" data-i18n="guests-title">Convidados</h1>
+      <p class="page-text" data-i18n="guests-text">
+        Uma festa só existe de verdade quando <strong>as pessoas certas chegam</strong>. Cada convidado trouxe consigo uma história, uma risada, um abraço que completou este mosaico de afeto. Amigos de infância, familiares de longe, rostos que iluminaram cada canto da sala — todos reunidos para celebrar o <strong>início de uma nova fase</strong> na vida de Elad. Porque as melhores memórias nascem quando estamos rodeados de quem amamos.
+      </p>
+      <div class="agent-card">
+        <div class="agent-card-row">
+          <span class="ac-label" data-i18n="ac-clearance">Clearance</span>
+          <span class="ac-value">Level 1 · Unrestricted</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label">Theme</span>
+          <span class="ac-value">Black & White</span>
+        </div>
+        <div class="agent-card-row">
+          <span class="ac-label">Status</span>
+          <span class="ac-value" style="color:var(--neon)">● PRESENT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-titles">
+        <p class="section-tag" data-i18n="guests-gallery-tag">The Squad · All Agents</p>
+        <h2 class="section-title" data-i18n="guests-gallery-title">Todos os Convidados</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-lb="https://i.ibb.co/v6JWnDsb/Convidados023.jpg">
+        <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P2">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P3">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P4">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P5">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P6">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P7">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+      <div class="gallery-item" data-lb="REPLACE_CONV_P8">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
+        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end page-convidados -->
+
+<!-- ============================================================
+     FOOTER (shown on all pages)
+============================================================ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="logo-img" src="https://i.ibb.co/7x9bYQNq/B002.png" alt="Logo" style="height:50px;width:auto;object-fit:contain;" onerror="this.style.display='none'">
+      <p class="footer-desc" data-i18n="footer-desc">
+        Capturando momentos que duram para sempre. Fotografia e cinema de eventos únicos.
+      </p>
+    </div>
+    <div>
+      <p class="footer-col-title" data-i18n="footer-nav">Navegação</p>
+      <div class="footer-links">
+        <a href="#" data-page="home" data-i18n="nav-home">Home</a>
+        <a href="#" data-page="familia" data-i18n="nav-family">Família</a>
+        <a href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
+        <a href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title" data-i18n="footer-contact">Contato</p>
+      <div class="footer-links">
+        <a href="https://wa.me/455135231" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="mailto:bru9skfilms@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          bru9skfilms@gmail.com
+        </a>
+        <a href="https://instagram.com/bru9skfilms" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @bru9skfilms
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Bru9sk Films</span> · <span data-i18n="footer-rights">All rights reserved</span></p>
+    <p><span data-i18n="footer-event">Event</span>: <span>Elad Lyron · Bar-Mitzvah · Liège</span></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     LIGHTBOX
+============================================================ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lb-close" id="lb-close" data-i18n="lb-close">ESC · FECHAR</button>
+    <button class="lb-nav lb-prev" id="lb-prev">&#8592;</button>
+    <img id="lb-img" src="" alt="Lightbox Image">
+    <button class="lb-nav lb-next" id="lb-next">&#8594;</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ============================================================
+// i18n Translations
+// ============================================================
+const translations = {
+  pt: {
+    'logo-tag': 'Photography & Cinema',
+    'nav-home': 'Home', 'nav-family': 'Família', 'nav-birthday': 'Aniversariante', 'nav-guests': 'Convidados',
+    'hero-badge': 'Authorized & Certified · MIB Senior Agent',
+    'hero-subtitle': 'Bar-Mitzvah · Men in Black · 18 Avril 2026',
+    'hero-label-event': 'Evento', 'hero-val-event': 'Bar-Mitzvah',
+    'hero-label-theme': 'Tema', 'hero-label-date': 'Data', 'hero-label-local': 'Local',
+    'scroll': 'Scroll',
+    'highlights-tag': 'Galeria · Melhores Fotos', 'highlights-title': 'Destaques',
+    'highlight': 'DESTAQUE',
+    'gallery-tag': 'Todos os Momentos · Capturados', 'gallery-title': 'Galeria Completa',
+    'tab-reception': 'Recepção', 'tab-speech': 'Discurso', 'tab-dance': 'Pista de Dança', 'tab-decor': 'Decoração',
+    'family-tag': '· Capítulo 01 · Família',
+    'family-title': 'Família',
+    'family-text': 'A família é o <strong>alicerce invisível</strong> que sustenta cada sorriso, cada lágrima e cada celebração. Neste dia tão especial, cada abraço carregou décadas de amor construído em silêncio — nas manhãs corridas, nas noites de carinho, nas histórias contadas à mesa. A família não precisa de palavras para se fazer sentir. <strong>Ela simplesmente está lá.</strong>',
+    'family-gallery-tag': 'Fotos em Família', 'family-gallery-title': 'Momentos em Família',
+    'birthday-tag': '· Capítulo 02 · O Agente',
+    'birthday-text': 'Há momentos na vida que <strong>marcam o fim de uma era e o início de outra</strong>. Aos 13 anos, Elad Lyron chegou à sua Bar-Mitzvah com o porte de quem já carrega o mundo nos ombros — e a leveza de quem ainda tem toda a vida pela frente. Com elegância digna de um verdadeiro agente MIB, ele foi o protagonista de uma noite inesquecível. <strong>O centro de tudo.</strong>',
+    'birthday-gallery-tag': 'O Aniversariante · Protagonista', 'birthday-gallery-title': 'O Aniversariante',
+    'guests-tag': '· Capítulo 03 · Os Convidados',
+    'guests-title': 'Convidados',
+    'guests-text': 'Uma festa só existe de verdade quando <strong>as pessoas certas chegam</strong>. Cada convidado trouxe consigo uma história, uma risada, um abraço que completou este mosaico de afeto. Amigos de infância, familiares de longe, todos reunidos para celebrar o <strong>início de uma nova fase</strong> na vida de Elad.',
+    'guests-gallery-tag': 'Os Convidados · Todos os Agentes', 'guests-gallery-title': 'Todos os Convidados',
+    'ac-event': 'Evento', 'ac-date': 'Data', 'ac-venue': 'Local', 'ac-rank': 'Posto', 'ac-clearance': 'Clearance',
+    'footer-desc': 'Capturando momentos que duram para sempre. Fotografia e cinema de eventos únicos.',
+    'footer-nav': 'Navegação', 'footer-contact': 'Contato', 'footer-rights': 'Todos os direitos reservados', 'footer-event': 'Evento',
+    'lb-close': 'ESC · FECHAR'
+  },
+  fr: {
+    'logo-tag': 'Photographie & Cinéma',
+    'nav-home': 'Accueil', 'nav-family': 'Famille', 'nav-birthday': "L'Anniversaire", 'nav-guests': 'Invités',
+    'hero-badge': 'Autorisé & Certifié · Agent Senior MIB',
+    'hero-subtitle': 'Bar-Mitsvah · Men in Black · 18 Avril 2026',
+    'hero-label-event': 'Événement', 'hero-val-event': 'Bar-Mitsvah',
+    'hero-label-theme': 'Thème', 'hero-label-date': 'Date', 'hero-label-local': 'Lieu',
+    'scroll': 'Défiler',
+    'highlights-tag': 'Galerie · Meilleures Photos', 'highlights-title': 'Points forts',
+    'highlight': 'À LA UNE',
+    'gallery-tag': 'Tous les moments · Capturés', 'gallery-title': 'Galerie Complète',
+    'tab-reception': 'Réception', 'tab-speech': 'Discours', 'tab-dance': 'Piste de Danse', 'tab-decor': 'Décoration',
+    'family-tag': '· Chapitre 01 · Famille',
+    'family-title': 'Famille',
+    'family-text': 'La famille est le <strong>fondement invisible</strong> qui soutient chaque sourire, chaque larme et chaque célébration. En ce jour si spécial, chaque embrassade portait des décennies d\'amour bâti en silence. La famille n\'a pas besoin de mots pour se faire sentir. <strong>Elle est simplement là.</strong>',
+    'family-gallery-tag': 'Photos de Famille', 'family-gallery-title': 'Moments en Famille',
+    'birthday-tag': '· Chapitre 02 · L\'Agent',
+    'birthday-text': 'Il y a des moments dans la vie qui <strong>marquent la fin d\'une ère et le début d\'une autre</strong>. À 13 ans, Elad Lyron est arrivé à sa Bar-Mitsvah avec l\'allure de quelqu\'un qui porte déjà le monde sur ses épaules. Avec l\'élégance digne d\'un véritable agent MIB, il a été le protagoniste d\'une soirée inoubliable. <strong>Le centre de tout.</strong>',
+    'birthday-gallery-tag': "L'Anniversaire · Le Protagoniste", 'birthday-gallery-title': "L'Anniversaire",
+    'guests-tag': '· Chapitre 03 · Les Invités',
+    'guests-title': 'Invités',
+    'guests-text': 'Une fête n\'existe vraiment que lorsque <strong>les bonnes personnes arrivent</strong>. Chaque invité a apporté une histoire, un rire, une étreinte qui a complété cette mosaïque d\'affection. Tous réunis pour célébrer le <strong>début d\'une nouvelle étape</strong> dans la vie d\'Elad.',
+    'guests-gallery-tag': 'Les Invités · Tous les Agents', 'guests-gallery-title': 'Tous les Invités',
+    'ac-event': 'Événement', 'ac-date': 'Date', 'ac-venue': 'Lieu', 'ac-rank': 'Grade', 'ac-clearance': 'Autorisation',
+    'footer-desc': 'Capturer des moments qui durent pour toujours. Photographie et cinéma d\'événements uniques.',
+    'footer-nav': 'Navigation', 'footer-contact': 'Contact', 'footer-rights': 'Tous droits réservés', 'footer-event': 'Événement',
+    'lb-close': 'ESC · FERMER'
+  },
+  en: {
+    'logo-tag': 'Photography & Cinema',
+    'nav-home': 'Home', 'nav-family': 'Family', 'nav-birthday': 'Birthday', 'nav-guests': 'Guests',
+    'hero-badge': 'Authorized & Certified · MIB Senior Agent',
+    'hero-subtitle': 'Bar-Mitzvah · Men in Black · April 18, 2026',
+    'hero-label-event': 'Event', 'hero-val-event': 'Bar-Mitzvah',
+    'hero-label-theme': 'Theme', 'hero-label-date': 'Date', 'hero-label-local': 'Venue',
+    'scroll': 'Scroll',
+    'highlights-tag': 'Gallery · Best Shots', 'highlights-title': 'Highlights',
+    'highlight': 'HIGHLIGHT',
+    'gallery-tag': 'All Moments · Captured', 'gallery-title': 'Full Gallery',
+    'tab-reception': 'Reception', 'tab-speech': 'Speech', 'tab-dance': 'Dance Floor', 'tab-decor': 'Decoration',
+    'family-tag': '· Chapter 01 · Family',
+    'family-title': 'Family',
+    'family-text': 'Family is the <strong>invisible foundation</strong> that sustains every smile, every tear, and every celebration. On this very special day, every embrace carried decades of love built in silence — in busy mornings, in tender nights, in stories shared at the table. Family doesn\'t need words to make itself felt. <strong>It is simply there.</strong>',
+    'family-gallery-tag': 'Family Photos', 'family-gallery-title': 'Family Moments',
+    'birthday-tag': '· Chapter 02 · The Agent',
+    'birthday-text': 'There are moments in life that <strong>mark the end of one era and the beginning of another</strong>. At 13 years old, Elad Lyron arrived at his Bar-Mitzvah with the bearing of someone who already carries the world on his shoulders. With elegance worthy of a true MIB agent, he was the protagonist of an unforgettable night. <strong>The center of everything.</strong>',
+    'birthday-gallery-tag': 'Birthday · The Protagonist', 'birthday-gallery-title': 'The Birthday Boy',
+    'guests-tag': '· Chapter 03 · The Squad',
+    'guests-title': 'Guests',
+    'guests-text': 'A party truly exists only when <strong>the right people arrive</strong>. Each guest brought a story, a laugh, an embrace that completed this mosaic of affection. Childhood friends, faraway relatives — all gathered to celebrate the <strong>beginning of a new chapter</strong> in Elad\'s life.',
+    'guests-gallery-tag': 'The Squad · All Agents', 'guests-gallery-title': 'All Guests',
+    'ac-event': 'Event', 'ac-date': 'Date', 'ac-venue': 'Venue', 'ac-rank': 'Rank', 'ac-clearance': 'Clearance',
+    'footer-desc': 'Capturing moments that last forever. Photography and cinema for unique events.',
+    'footer-nav': 'Navigation', 'footer-contact': 'Contact', 'footer-rights': 'All rights reserved', 'footer-event': 'Event',
+    'lb-close': 'ESC · CLOSE'
+  }
+};
+
+let currentLang = 'pt';
+
+function applyTranslations(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyTranslations(btn.dataset.lang));
+});
+
+// ============================================================
+// Page Navigation
+// ============================================================
+function navigateTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === pageId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // close mobile menu
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    navigateTo(el.dataset.page);
+  });
+});
+
+// ============================================================
+// Hamburger
+// ============================================================
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+// ============================================================
+// Tabs
+// ============================================================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const container = btn.closest('.section') || btn.closest('.page');
+    container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.getElementById(btn.dataset.tab);
+    if (target) target.classList.add('active');
+  });
+});
+
+// ============================================================
+// Lightbox
+// ============================================================
+let lbImages = [];
+let lbIndex = 0;
+
+function openLightbox(src, galleryEl) {
+  if (!src || src.startsWith('REPLACE_') || src.startsWith('data:')) return;
+  const lightbox = document.getElementById('lightbox');
+  // collect gallery images
+  if (galleryEl) {
+    lbImages = Array.from(galleryEl.querySelectorAll('[data-lb]'))
+      .map(el => el.dataset.lb)
+      .filter(s => s && !s.startsWith('REPLACE_') && !s.startsWith('data:'));
+    lbIndex = lbImages.indexOf(src);
+    if (lbIndex === -1) lbIndex = 0;
+  } else {
+    lbImages = [src];
+    lbIndex = 0;
+  }
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNavigate(dir) {
+  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+}
+
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click', () => lbNavigate(-1));
+document.getElementById('lb-next').addEventListener('click', () => lbNavigate(1));
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbNavigate(-1);
+  if (e.key === 'ArrowRight') lbNavigate(1);
+});
+
+document.querySelectorAll('[data-lb]').forEach(el => {
+  el.addEventListener('click', () => {
+    const gallery = el.closest('[data-gallery]') || el.closest('.gallery-grid') || null;
+    openLightbox(el.dataset.lb, gallery);
+  });
+});
+
+// ============================================================
+// Init
+// ============================================================
+applyTranslations('pt');
+</script>
+</body>
+</html>
