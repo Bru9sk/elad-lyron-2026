@@ -3,1601 +3,1296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elad Lyron · Bar-Mitzvah · Men in Black</title>
+<title>Elad Lyron – Bar-Mitzvah | Men in Black</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   CSS VARIABLES & RESET
-============================================================ */
-:root {
-  --black: #050505;
-  --deep: #0a0a0a;
-  --dark: #111111;
-  --card: #161616;
-  --border: #252525;
-  --silver: #8a8a8a;
-  --light-silver: #c0c0c0;
-  --white: #f0f0f0;
-  --pure: #ffffff;
-  --gold: #c9a84c;
-  --gold-light: #e8c96a;
-  --neon: #4af2a1;
-  --neon-dim: rgba(74,242,161,0.15);
-  --red: #e03030;
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-body: 'Cormorant Garamond', serif;
-  --font-mono: 'Share Tech Mono', monospace;
-  --font-ui: 'Rajdhani', sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-  cursor: default;
-}
-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-a { text-decoration: none; color: inherit; }
-ul { list-style: none; }
-button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+  :root {
+    --black: #050505;
+    --deep: #0a0a0f;
+    --dark: #111118;
+    --card: #161620;
+    --border: #2a2a35;
+    --silver: #8a8a9a;
+    --light: #c8c8d8;
+    --white: #f0f0f8;
+    --gold: #c9a84c;
+    --neon: #7eb8e8;
+    --accent: #4a7fa8;
+  }
 
-/* ============================================================
-   SCANLINE OVERLAY
-============================================================ */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-  pointer-events: none;
-  z-index: 9999;
-}
+  * { margin:0; padding:0; box-sizing:border-box; }
 
-/* ============================================================
-   SCROLLBAR
-============================================================ */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--deep); }
-::-webkit-scrollbar-thumb { background: var(--gold); }
+  html { scroll-behavior:smooth; }
 
-/* ============================================================
-   HEADER / NAV
-============================================================ */
-#header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2rem;
-  height: 70px;
-  background: rgba(5,5,5,0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.logo-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.logo-img {
-  height: 44px;
-  width: auto;
-  object-fit: contain;
-  filter: brightness(1.1);
-}
-.logo-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-.logo-text span:first-child {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  letter-spacing: 0.08em;
-  color: var(--pure);
-}
-.logo-text span:last-child {
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  color: var(--gold);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-.nav-link {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--silver);
-  padding: 6px 14px;
-  position: relative;
-  transition: color 0.2s;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 14px; right: 14px;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.25s;
-}
-.nav-link:hover, .nav-link.active { color: var(--pure); }
-.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-.lang-switcher {
-  display: flex;
-  gap: 4px;
-  margin-left: 20px;
-  border-left: 1px solid var(--border);
-  padding-left: 20px;
-}
-.lang-btn {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  color: var(--silver);
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-}
-.lang-btn:hover, .lang-btn.active {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  padding: 4px;
-}
-.hamburger span {
-  display: block;
-  width: 24px;
-  height: 1.5px;
-  background: var(--white);
-  transition: all 0.3s;
-}
-.mobile-menu {
-  display: none;
-  position: fixed;
-  inset: 70px 0 0 0;
-  background: rgba(5,5,5,0.97);
-  z-index: 999;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu .nav-link {
-  font-size: 1.1rem;
-  letter-spacing: 0.2em;
-}
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
 
-/* ============================================================
-   PAGES (sections)
-============================================================ */
-.page { display: none; min-height: 100vh; padding-top: 70px; }
-.page.active { display: block; }
+  /* ─── CURSOR ─────────────────────────────────── */
+  body { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .2s, height .2s, background .2s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,.4);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: transform .15s ease-out, width .25s, height .25s;
+  }
+  a:hover ~ #cursor, button:hover ~ #cursor { width: 20px; height: 20px; background: var(--neon); }
 
-/* ============================================================
-   HOME HERO
-============================================================ */
-.hero {
-  position: relative;
-  height: calc(100vh - 70px);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 30%, rgba(74,242,161,0.04) 0%, transparent 50%),
-    var(--black);
-}
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-}
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  max-width: 900px;
-  padding: 2rem;
-}
-.hero-badge {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.3em;
-  color: var(--neon);
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-.hero-badge::before, .hero-badge::after {
-  content: '';
-  width: 40px;
-  height: 1px;
-  background: var(--neon);
-  opacity: 0.6;
-}
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 10vw, 9rem);
-  line-height: 0.9;
-  letter-spacing: 0.05em;
-  color: var(--pure);
-  margin-bottom: 0.5rem;
-}
-.hero-title .gold { color: var(--gold); }
-.hero-subtitle {
-  font-family: var(--font-body);
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  font-style: italic;
-  color: var(--silver);
-  letter-spacing: 0.15em;
-  margin-bottom: 2.5rem;
-}
-.hero-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-.hero-meta-item {
-  text-align: center;
-}
-.hero-meta-item .label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 4px;
-}
-.hero-meta-item .value {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  color: var(--light-silver);
-}
-.hero-sep { width: 1px; height: 40px; background: var(--border); }
-.hero-scroll {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 2;
-}
-.hero-scroll span {
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  color: var(--silver);
-  text-transform: uppercase;
-}
-.scroll-line {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, var(--gold), transparent);
-  animation: scrollpulse 2s ease-in-out infinite;
-}
-@keyframes scrollpulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(1); }
-  50% { opacity: 1; transform: scaleY(1.2); }
-}
+  /* ─── NOISE OVERLAY ──────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: .4;
+  }
 
-/* ============================================================
-   SECTION COMMON
-============================================================ */
-.section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  gap: 1.5rem;
-  margin-bottom: 4rem;
-}
-.section-num {
-  font-family: var(--font-display);
-  font-size: 5rem;
-  line-height: 1;
-  color: rgba(201,168,76,0.1);
-  letter-spacing: -0.02em;
-  user-select: none;
-}
-.section-titles {}
-.section-tag {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.25em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: var(--pure);
-}
-.divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, var(--gold), transparent);
-  margin: 2rem 0;
-  opacity: 0.3;
-}
+  /* ─── HEADER ─────────────────────────────────── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(5,5,5,.98) 0%, rgba(5,5,5,0) 100%);
+    backdrop-filter: blur(0px);
+    transition: background .4s, backdrop-filter .4s;
+  }
+  header.scrolled {
+    background: rgba(5,5,5,.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-wrap img { height: 52px; object-fit: contain; }
+  .logo-placeholder {
+    height: 52px; width: 120px;
+    border: 1px dashed var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--silver); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
 
-/* ============================================================
-   TABS (Home)
-============================================================ */
-.tabs-nav {
-  display: flex;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 3rem;
-}
-.tabs-nav::-webkit-scrollbar { display: none; }
-.tab-btn {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--silver);
-  padding: 12px 20px;
-  white-space: nowrap;
-  position: relative;
-  transition: color 0.2s;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-}
-.tab-btn::before {
-  content: attr(data-index);
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  color: var(--gold);
-  margin-right: 8px;
-  opacity: 0.7;
-}
-.tab-btn:hover { color: var(--white); }
-.tab-btn.active {
-  color: var(--pure);
-  border-bottom-color: var(--gold);
-}
-.tab-pane { display: none; }
-.tab-pane.active { display: block; }
+  nav { display: flex; align-items: center; gap: 8px; }
+  nav a {
+    color: var(--light); text-decoration: none;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 8px 16px;
+    position: relative;
+    transition: color .3s;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: 4px; left: 16px; right: 16px;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .3s;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after, nav a.active::after { transform: scaleX(1); transform-origin: left; }
+  nav a.active { color: var(--gold); }
 
-/* ============================================================
-   GALLERY GRID
-============================================================ */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 6px;
-}
-.gallery-grid.masonry {
-  columns: 3;
-  gap: 6px;
-  display: block;
-}
-.gallery-item {
-  position: relative;
-  overflow: hidden;
-  background: var(--card);
-  cursor: pointer;
-}
-.gallery-grid:not(.masonry) .gallery-item {
-  aspect-ratio: 4/3;
-}
-.gallery-grid.masonry .gallery-item {
-  break-inside: avoid;
-  margin-bottom: 6px;
-}
-.gallery-item img {
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s;
-  filter: grayscale(20%);
-}
-.gallery-item:hover img {
-  transform: scale(1.06);
-  filter: grayscale(0%);
-}
-.gallery-item-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem;
-}
-.gallery-item:hover .gallery-item-overlay { opacity: 1; }
-.gallery-item-overlay span {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-}
+  .lang-switcher { display: flex; gap: 4px; margin-left: 24px; }
+  .lang-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--silver); font-size: 10px; letter-spacing: 2px;
+    padding: 4px 8px; cursor: pointer; transition: all .3s;
+    font-family: 'Montserrat', sans-serif; text-transform: uppercase;
+  }
+  .lang-btn:hover, .lang-btn.active { border-color: var(--gold); color: var(--gold); }
 
-/* ============================================================
-   HIGHLIGHTS SECTION
-============================================================ */
-.highlights-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  margin-bottom: 2px;
-}
-.highlights-intro .hl-main {
-  grid-row: span 2;
-  aspect-ratio: 3/4;
-}
-.highlights-intro .hl-side {
-  aspect-ratio: 3/2;
-}
-.highlights-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-}
-.highlights-strip .gallery-item {
-  aspect-ratio: 4/3;
-}
+  /* ─── PAGES ──────────────────────────────────── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
 
-/* ============================================================
-   INNER PAGE HERO (family/birthday/guests)
-============================================================ */
-.inner-hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  min-height: 70vh;
-}
-.inner-hero-img {
-  position: relative;
-  overflow: hidden;
-}
-.inner-hero-img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, transparent 60%, var(--black));
-}
-.inner-hero-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 4rem 3rem;
-  background: var(--black);
-  position: relative;
-}
-.inner-hero-text::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 20%; bottom: 20%;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-  opacity: 0.3;
-}
-.page-tag {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  color: var(--neon);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-.page-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1;
-  letter-spacing: 0.05em;
-  color: var(--pure);
-  margin-bottom: 1.5rem;
-}
-.page-text {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.9;
-  color: var(--silver);
-  font-style: italic;
-}
-.page-text strong {
-  color: var(--gold);
-  font-style: normal;
-  font-weight: 600;
-}
+  /* ─── HOME HERO ──────────────────────────────── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://i.ibb.co/CT4NfLC/IMG-1361.jpg') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(5,5,5,.82) 0%, rgba(5,5,5,.55) 50%, rgba(5,5,5,.85) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    padding: 0 20px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 8px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 20px;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: .92; letter-spacing: 6px;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(201,168,76,.2);
+    opacity: 0; animation: fadeUp .8s .5s forwards;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 32px); font-style: italic;
+    color: var(--light); margin-top: 8px;
+    opacity: 0; animation: fadeUp .8s .7s forwards;
+  }
+  .hero-divider {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 24px auto;
+    opacity: 0; animation: scaleIn .8s .9s forwards;
+  }
+  .hero-date {
+    font-size: 11px; letter-spacing: 4px; color: var(--silver);
+    text-transform: uppercase;
+    opacity: 0; animation: fadeUp .8s 1.1s forwards;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--silver); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    opacity: 0; animation: fadeUp .8s 1.4s forwards;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
 
-/* ============================================================
-   AGENT CARD (decorative)
-============================================================ */
-.agent-card {
-  border: 1px solid var(--border);
-  padding: 1.5rem;
-  margin-top: 2rem;
-  position: relative;
-  background: var(--card);
-  max-width: 340px;
-}
-.agent-card::before {
-  content: 'CLASSIFIED';
-  position: absolute;
-  top: -8px; left: 16px;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.2em;
-  background: var(--card);
-  color: var(--red);
-  padding: 0 8px;
-}
-.agent-card-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.8rem;
-}
-.agent-card-row:last-child { margin-bottom: 0; }
-.ac-label {
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-.ac-value {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--pure);
-}
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity:0; transform: scaleX(0); }
+    to   { opacity:1; transform: scaleX(1); }
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity:.3; } 50% { opacity:1; }
+  }
 
-/* ============================================================
-   LIGHTBOX
-============================================================ */
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.95);
-  z-index: 9000;
-  align-items: center;
-  justify-content: center;
-}
-.lightbox.open { display: flex; }
-.lightbox-inner {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-}
-.lightbox-inner img {
-  max-width: 90vw;
-  max-height: 88vh;
-  object-fit: contain;
-  width: auto;
-  height: auto;
-}
-.lb-close {
-  position: absolute;
-  top: -40px;
-  right: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  color: var(--silver);
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  transition: all 0.2s;
-}
-.lb-close:hover { color: var(--white); border-color: var(--white); }
-.lb-nav {
-  position: absolute;
-  top: 50%; transform: translateY(-50%);
-  font-size: 1.5rem;
-  color: var(--silver);
-  padding: 12px;
-  transition: color 0.2s;
-}
-.lb-nav:hover { color: var(--gold); }
-.lb-prev { left: -50px; }
-.lb-next { right: -50px; }
+  /* ─── SECTION HEADERS ────────────────────────── */
+  .section { padding: 100px 40px; max-width: 1400px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 6px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: 4px; line-height: 1;
+    color: var(--white);
+  }
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--silver); margin-top: 8px;
+  }
 
-/* ============================================================
-   FOOTER
-============================================================ */
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--deep);
-  padding: 4rem 2rem 2rem;
-}
-.footer-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 3rem;
-  margin-bottom: 3rem;
-}
-.footer-brand .logo-img {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
-  margin-bottom: 1rem;
-}
-.footer-desc {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--silver);
-  line-height: 1.7;
-}
-.footer-col-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  letter-spacing: 0.1em;
-  color: var(--gold);
-  margin-bottom: 1.2rem;
-}
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-.footer-links a {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  color: var(--silver);
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.footer-links a:hover { color: var(--gold); }
-.footer-links a .icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-.footer-bottom {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.footer-bottom p {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  color: var(--border);
-}
-.footer-bottom p span { color: var(--gold); }
+  /* ─── HIGHLIGHTS SLIDESHOW ───────────────────── */
+  .highlights-section {
+    background: var(--deep);
+    padding: 100px 0;
+    overflow: hidden;
+  }
+  .highlights-header { text-align: center; margin-bottom: 60px; padding: 0 40px; }
+  .slideshow-container {
+    position: relative; width: 100%; height: 75vh;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .slide.active { opacity: 1; }
+  .slide img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .slide-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,5,.7) 0%, transparent 60%);
+  }
+  .slide-counter {
+    position: absolute; bottom: 32px; right: 48px;
+    font-size: 11px; letter-spacing: 3px; color: var(--light);
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+  }
+  .slide-counter span { color: var(--gold); }
+  .slide-nav {
+    position: absolute; bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 8px;
+  }
+  .slide-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border); cursor: pointer;
+    transition: background .3s, transform .3s;
+  }
+  .slide-dot.active { background: var(--gold); transform: scale(1.5); }
+  .slide-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,.5); border: 1px solid var(--border);
+    color: var(--white); font-size: 20px;
+    width: 48px; height: 48px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .3s;
+  }
+  .slide-arrow:hover { border-color: var(--gold); color: var(--gold); }
+  .slide-arrow.prev { left: 24px; }
+  .slide-arrow.next { right: 24px; }
 
-/* ============================================================
-   ANIMATIONS
-============================================================ */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.anim-in {
-  animation: fadeInUp 0.7s ease forwards;
-  opacity: 0;
-}
-.anim-in:nth-child(1) { animation-delay: 0.1s; }
-.anim-in:nth-child(2) { animation-delay: 0.2s; }
-.anim-in:nth-child(3) { animation-delay: 0.3s; }
-.anim-in:nth-child(4) { animation-delay: 0.4s; }
-.anim-in:nth-child(5) { animation-delay: 0.5s; }
-.anim-in:nth-child(6) { animation-delay: 0.6s; }
-.anim-in:nth-child(7) { animation-delay: 0.7s; }
-.anim-in:nth-child(8) { animation-delay: 0.8s; }
+  /* ─── VIGNETTE ───────────────────────────────── */
+  .vignette-section {
+    padding: 80px 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .vignette-wrap {
+    position: relative; max-width: 700px; width: 100%;
+  }
+  .vignette-wrap img {
+    width: 100%; border-radius: 2px;
+    filter: drop-shadow(0 0 60px rgba(201,168,76,.15));
+  }
+  .vignette-ring {
+    position: absolute; inset: -20px;
+    border: 1px solid rgba(201,168,76,.2);
+    border-radius: 2px; pointer-events: none;
+  }
 
-/* glitch animation for hero title */
-@keyframes glitch {
-  0%, 94%, 100% { clip-path: none; transform: none; }
-  95% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translateX(-4px); }
-  96% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translateX(4px); }
-  97% { clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); transform: translateX(-2px); }
-  98% { clip-path: none; transform: none; }
-}
-.hero-title {
-  animation: glitch 8s ease-in-out infinite;
-}
+  /* ─── GALLERY TABS ───────────────────────────── */
+  .gallery-section { padding: 100px 40px; background: var(--deep); }
+  .tabs {
+    display: flex; gap: 0; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .tab-btn {
+    background: none; border: none; color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 14px 20px; cursor: pointer;
+    position: relative; transition: color .3s;
+  }
+  .tab-btn::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transition: transform .3s;
+  }
+  .tab-btn:hover { color: var(--light); }
+  .tab-btn.active { color: var(--gold); }
+  .tab-btn.active::after { transform: scaleX(1); }
 
-/* ============================================================
-   RESPONSIVE
-============================================================ */
-@media (max-width: 900px) {
-  nav { display: none; }
-  .hamburger { display: flex; }
-  .inner-hero { grid-template-columns: 1fr; }
-  .inner-hero-img { min-height: 50vw; }
-  .inner-hero-img::after { background: linear-gradient(to top, var(--black) 0%, transparent 60%); }
-  .inner-hero-text { padding: 2rem 1.5rem; }
-  .inner-hero-text::before { display: none; }
-  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .gallery-grid.masonry { columns: 2; }
-  .highlights-intro { grid-template-columns: 1fr; }
-  .highlights-intro .hl-main { grid-row: auto; aspect-ratio: 4/3; }
-  .highlights-strip { grid-template-columns: repeat(2, 1fr); }
-  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
-}
-@media (max-width: 600px) {
-  .hero-title { font-size: 3.5rem; }
-  .hero-meta { gap: 1rem; }
-  .hero-sep { display: none; }
-  .tabs-nav { gap: 0; }
-  .tab-btn { padding: 10px 14px; font-size: 0.65rem; }
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery-grid.masonry { columns: 1; }
-  .highlights-strip { grid-template-columns: 1fr; }
-  .lb-prev { left: -30px; }
-  .lb-next { right: -30px; }
-  .section { padding: 3rem 1rem; }
-}
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Gallery grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 4px;
+  }
+  .gallery-item {
+    aspect-ratio: 4/3; overflow: hidden; cursor: pointer;
+    position: relative;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s cubic-bezier(.25,.46,.45,.94), filter .4s;
+    filter: brightness(.85) saturate(.9);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1) saturate(1); }
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,.12) 0%, transparent 60%);
+    opacity: 0; transition: opacity .4s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ─── LIGHTBOX ───────────────────────────────── */
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 5000;
+    background: rgba(0,0,0,.97);
+    align-items: center; justify-content: center;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 90vw; max-height: 90vh;
+    object-fit: contain;
+    border: 1px solid var(--border);
+  }
+  #lb-close {
+    position: absolute; top: 20px; right: 28px;
+    font-size: 28px; color: var(--silver); cursor: pointer;
+    transition: color .3s; line-height: 1;
+  }
+  #lb-close:hover { color: var(--gold); }
+  #lb-prev, #lb-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,.6); border: 1px solid var(--border);
+    color: var(--white); font-size: 24px; width: 52px; height: 52px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all .3s;
+  }
+  #lb-prev:hover, #lb-next:hover { border-color: var(--gold); color: var(--gold); }
+  #lb-prev { left: 20px; }
+  #lb-next { right: 20px; }
+
+  /* ─── INNER PAGES ────────────────────────────── */
+  .page-hero {
+    height: 65vh; position: relative;
+    display: flex; align-items: flex-end;
+    padding-bottom: 60px;
+    overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .page-hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,5,.9) 0%, rgba(5,5,5,.3) 60%, rgba(5,5,5,.6) 100%);
+  }
+  .page-hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px;
+  }
+  .page-hero-content .section-label { margin-bottom: 8px; }
+  .page-hero-content .section-title { font-size: clamp(48px, 8vw, 100px); }
+
+  .page-text-section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    padding: 100px 60px; align-items: center;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .page-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; letter-spacing: 3px;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .page-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; line-height: 1.8; color: var(--light);
+    margin-bottom: 16px;
+  }
+  .page-text blockquote {
+    border-left: 2px solid var(--gold);
+    padding-left: 24px; margin: 32px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 22px; color: var(--gold);
+  }
+  .page-photo {
+    position: relative;
+  }
+  .page-photo img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  }
+  .page-photo::before {
+    content: ''; position: absolute;
+    top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 1px solid var(--gold); z-index: -1; opacity: .4;
+  }
+
+  /* Page gallery slideshow */
+  .page-gallery { padding: 60px; padding-top: 0; max-width: 1400px; margin: 0 auto; }
+  .page-gallery-title {
+    font-size: 10px; letter-spacing: 6px; color: var(--silver);
+    text-transform: uppercase; margin-bottom: 24px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+
+  /* ─── FOOTER ─────────────────────────────────── */
+  footer {
+    position: relative; overflow: hidden;
+    padding: 100px 40px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .footer-bg {
+    position: absolute; inset: 0;
+    background: url('https://i.ibb.co/S7wCFQsw/mockup001.jpg') center/cover no-repeat;
+    opacity: .06;
+  }
+  .footer-content { position: relative; z-index: 2; }
+  .footer-logo img { height: 70px; margin: 0 auto 24px; }
+  .footer-slogan {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 20px; color: var(--silver);
+    margin-bottom: 40px;
+  }
+  .footer-divider { width: 40px; height: 1px; background: var(--gold); margin: 0 auto 40px; }
+  .footer-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .footer-link {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--light); text-decoration: none;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    transition: color .3s;
+  }
+  .footer-link:hover { color: var(--gold); }
+  .footer-link svg { width: 18px; height: 18px; }
+  .footer-copy {
+    margin-top: 60px; font-size: 10px; letter-spacing: 2px;
+    color: var(--border); text-transform: uppercase;
+  }
+
+  /* ─── MOBILE ─────────────────────────────────── */
+  .hamburger {
+    display: none; background: none; border: 1px solid var(--border);
+    color: var(--white); width: 40px; height: 40px;
+    align-items: center; justify-content: center; cursor: pointer;
+    font-size: 18px;
+  }
+  .mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(5,5,5,.98); backdrop-filter: blur(20px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; letter-spacing: 4px; color: var(--white);
+    text-decoration: none; transition: color .3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: none; color: var(--silver);
+    font-size: 28px; cursor: pointer;
+  }
+  .mobile-langs { display: flex; gap: 12px; margin-top: 24px; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .page-text-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+    .section { padding: 60px 24px; }
+    header { padding: 14px 20px; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 3px; }
+    .tab-btn { font-size: 9px; padding: 12px 12px; letter-spacing: 2px; }
+  }
+
+  /* ─── LOADING ────────────────────────────────── */
+  #loader {
+    position: fixed; inset: 0; z-index: 99999;
+    background: var(--black);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .8s, visibility .8s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo { font-family: 'Bebas Neue', sans-serif; font-size: 80px; letter-spacing: 8px; color: var(--white); }
+  .loader-logo span { color: var(--gold); }
+  .loader-bar {
+    width: 200px; height: 1px; background: var(--border);
+    margin-top: 32px; overflow: hidden;
+  }
+  .loader-progress {
+    height: 100%; background: linear-gradient(to right, var(--gold), var(--neon));
+    width: 0; animation: loadProgress 1.8s ease-in-out forwards;
+  }
+  @keyframes loadProgress { to { width: 100%; } }
+
+  /* ─── ANIMATED BORDER ────────────────────────── */
+  .gold-border {
+    position: relative; display: inline-block;
+  }
+  .gold-border::before, .gold-border::after {
+    content: ''; position: absolute;
+    border: 1px solid rgba(201,168,76,.3);
+    animation: borderPulse 3s ease-in-out infinite;
+  }
+  .gold-border::before { inset: -8px; animation-delay: 0s; }
+  .gold-border::after  { inset: -16px; animation-delay: .8s; }
+  @keyframes borderPulse {
+    0%,100% { opacity:.3; transform: scale(1); }
+    50% { opacity:.7; transform: scale(1.01); }
+  }
+
+  /* Contact strip */
+  .contact-strip {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 60px; margin: 0 40px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 32px;
+  }
+  .contact-strip-text .section-label { margin-bottom: 6px; }
+  .contact-strip-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 3px;
+  }
+  .contact-strip-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; text-decoration: none;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    transition: all .3s; cursor: pointer;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--black);
+    border: 1px solid var(--gold);
+  }
+  .btn-gold:hover { background: transparent; color: var(--gold); }
+  .btn-outline {
+    background: transparent; color: var(--light);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Page gallery overflow slideshow */
+  .hscroll { overflow-x: auto; padding: 20px 0; scroll-behavior: smooth; }
+  .hscroll::-webkit-scrollbar { height: 3px; }
+  .hscroll::-webkit-scrollbar-track { background: var(--border); }
+  .hscroll::-webkit-scrollbar-thumb { background: var(--gold); }
+  .hscroll-inner { display: flex; gap: 6px; width: max-content; }
+  .hscroll-inner img {
+    height: 260px; width: auto; object-fit: cover;
+    cursor: pointer;
+    transition: filter .4s;
+    filter: brightness(.8);
+  }
+  .hscroll-inner img:hover { filter: brightness(1); }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     HEADER
-============================================================ -->
-<header id="header">
-  <div class="logo-wrap">
-    <img class="logo-img" src="https://i.ibb.co/7x9bYQNq/B002.png" alt="Logo Bru9sk Films" onerror="this.style.display='none'">
-    <div class="logo-text">
-      <span>Bru9sk Films</span>
-      <span data-i18n="logo-tag">Photography & Cinema</span>
-    </div>
-  </div>
-  <nav id="main-nav">
-    <a class="nav-link active" href="#" data-page="home" data-i18n="nav-home">Home</a>
-    <a class="nav-link" href="#" data-page="familia" data-i18n="nav-family">Família</a>
-    <a class="nav-link" href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
-    <a class="nav-link" href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
-  </nav>
-  <div class="lang-switcher">
-    <button class="lang-btn active" data-lang="pt">PT</button>
-    <button class="lang-btn" data-lang="fr">FR</button>
-    <button class="lang-btn" data-lang="en">EN</button>
-  </div>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobile-menu">
-  <a class="nav-link" href="#" data-page="home" data-i18n="nav-home">Home</a>
-  <a class="nav-link" href="#" data-page="familia" data-i18n="nav-family">Família</a>
-  <a class="nav-link" href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
-  <a class="nav-link" href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">ELAD <span>LYRON</span></div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
 </div>
 
-<!-- ============================================================
-     HOME PAGE
-============================================================ -->
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span id="lb-close">&#10005;</span>
+  <button id="lb-prev">&#8592;</button>
+  <img id="lb-img" src="" alt="">
+  <button id="lb-next">&#8594;</button>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">&#10005;</button>
+  <a href="#" onclick="showPage('home');closeMobileNav();" data-i18n="nav_home">Home</a>
+  <a href="#" onclick="showPage('familia');closeMobileNav();" data-i18n="nav_familia">Família</a>
+  <a href="#" onclick="showPage('aniversariante');closeMobileNav();" data-i18n="nav_aniversariante">Aniversariante</a>
+  <a href="#" onclick="showPage('convidados');closeMobileNav();" data-i18n="nav_convidados">Convidados</a>
+  <div class="mobile-langs">
+    <button class="lang-btn active" onclick="setLang('pt');closeMobileNav()">PT</button>
+    <button class="lang-btn" onclick="setLang('fr');closeMobileNav()">FR</button>
+    <button class="lang-btn" onclick="setLang('en');closeMobileNav()">EN</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo-wrap">
+    <img src="https://i.ibb.co/YF8xjXZx/Logo-P002.png" alt="Logo" onerror="this.parentElement.innerHTML='<div class=logo-placeholder>BRU9SK FILMS</div>'">
+  </div>
+  <nav>
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home" data-i18n="nav_home">Home</a>
+    <a href="#" onclick="showPage('familia')" id="nav-familia" data-i18n="nav_familia">Família</a>
+    <a href="#" onclick="showPage('aniversariante')" id="nav-aniversariante" data-i18n="nav_aniversariante">Aniversariante</a>
+    <a href="#" onclick="showPage('convidados')" id="nav-convidados" data-i18n="nav_convidados">Convidados</a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+  <button class="hamburger" onclick="openMobileNav()">&#9776;</button>
+</header>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE: HOME                                   -->
+<!-- ══════════════════════════════════════════════ -->
 <div class="page active" id="page-home">
 
-  <!-- Hero -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
     <div class="hero-content">
-      <div class="hero-badge anim-in">
-        <span data-i18n="hero-badge">Authorized & Certified · MIB Senior Agent</span>
-      </div>
-      <h1 class="hero-title anim-in">ELAD<br><span class="gold">LYRON</span></h1>
-      <p class="hero-subtitle anim-in" data-i18n="hero-subtitle">Bar-Mitzvah · Men in Black · 18 Avril 2026</p>
-      <div class="hero-meta anim-in">
-        <div class="hero-meta-item">
-          <span class="label" data-i18n="hero-label-event">Event</span>
-          <span class="value" data-i18n="hero-val-event">Bar-Mitzvah</span>
-        </div>
-        <div class="hero-sep"></div>
-        <div class="hero-meta-item">
-          <span class="label" data-i18n="hero-label-theme">Theme</span>
-          <span class="value">Men in Black</span>
-        </div>
-        <div class="hero-sep"></div>
-        <div class="hero-meta-item">
-          <span class="label" data-i18n="hero-label-date">Date</span>
-          <span class="value">18.04.2026</span>
-        </div>
-        <div class="hero-sep"></div>
-        <div class="hero-meta-item">
-          <span class="label" data-i18n="hero-label-local">Venue</span>
-          <span class="value">Liège</span>
-        </div>
-      </div>
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow">Bar-Mitzvah · Men in Black · 2026</div>
+      <div class="hero-title">ELAD<br><span>LYRON</span></div>
+      <div class="hero-subtitle" data-i18n="hero_subtitle">Uma noite inesquecível registrada para sempre</div>
+      <div class="hero-divider"></div>
+      <div class="hero-date" data-i18n="hero_date">18 de Abril de 2026 · Bar-Mitzvah</div>
     </div>
     <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
       <span data-i18n="scroll">Scroll</span>
-      <div class="scroll-line"></div>
     </div>
   </section>
 
-  <!-- Highlights -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-titles">
-        <p class="section-tag" data-i18n="highlights-tag">Gallery · Best Shots</p>
-        <h2 class="section-title" data-i18n="highlights-title">Destaques</h2>
-      </div>
+  <!-- HIGHLIGHTS SLIDESHOW -->
+  <section class="highlights-section">
+    <div class="highlights-header">
+      <div class="section-label" data-i18n="highlights_label">Slideshow</div>
+      <div class="section-title" data-i18n="highlights_title">DESTAQUES</div>
+      <div class="section-subtitle" data-i18n="highlights_sub">Os melhores momentos da noite</div>
     </div>
+    <div class="slideshow-container" id="mainSlideshow">
+      <!-- slides injected by JS -->
+      <button class="slide-arrow prev" onclick="slidePrev('mainSlideshow')">&#8592;</button>
+      <button class="slide-arrow next" onclick="slideNext('mainSlideshow')">&#8594;</button>
+      <div class="slide-nav" id="mainSlideshowDots"></div>
+      <div class="slide-counter"><span id="mainCurrent">1</span> / <span id="mainTotal">9</span></div>
+    </div>
+  </section>
 
-    <div class="highlights-intro">
-      <div class="gallery-item hl-main" data-lb="https://i.ibb.co/JMdmwTv/photo.jpg">
-        <img src="https://i.ibb.co/JMdmwTv/photo.jpg" alt="Destaque 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%221000%22><rect fill=%22%23111%22 width=%22800%22 height=%221000%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-size=%2218%22>Photo</text></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
-      <div class="gallery-item hl-side" data-lb="https://i.ibb.co/r2WYBs2w/photo.jpg">
-        <img src="https://i.ibb.co/r2WYBs2w/photo.jpg" alt="Destaque 2" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
-      <div class="gallery-item hl-side" data-lb="https://i.ibb.co/FkT8yfwp/photo.jpg">
-        <img src="https://i.ibb.co/FkT8yfwp/photo.jpg" alt="Destaque 3" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23111%22 width=%22600%22 height=%22400%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
+  <!-- VIGNETTE -->
+  <section class="vignette-section">
+    <div class="vignette-wrap gold-border">
+      <img src="https://i.ibb.co/Rk5XZgpV/Convidados001.png" alt="Vinheta Men in Black">
     </div>
-    <div class="highlights-strip" style="margin-top:2px">
-      <div class="gallery-item" data-lb="https://i.ibb.co/RkBMnZYB/photo.jpg">
-        <img src="https://i.ibb.co/RkBMnZYB/photo.jpg" alt="Destaque 4" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
-      <div class="gallery-item" data-lb="https://i.ibb.co/0pJmrD3C/photo.jpg">
-        <img src="https://i.ibb.co/0pJmrD3C/photo.jpg" alt="Destaque 5" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
-      <div class="gallery-item" data-lb="https://i.ibb.co/RkMtCKzd/photo.jpg">
-        <img src="https://i.ibb.co/RkMtCKzd/photo.jpg" alt="Destaque 6" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
+  </section>
+
+  <!-- FULL ALBUM TABS -->
+  <section class="gallery-section">
+    <div style="text-align:center; margin-bottom:60px;">
+      <div class="section-label" data-i18n="album_label">Álbum Completo</div>
+      <div class="section-title" data-i18n="album_title">GALERIA</div>
+      <div class="section-subtitle" data-i18n="album_sub">Cada momento, cada emoção</div>
     </div>
-    <!-- Additional highlight -->
-    <div style="margin-top:2px">
-      <div class="gallery-item" style="aspect-ratio:21/6" data-lb="https://i.ibb.co/n54ZFpd/photo.jpg">
-        <img src="https://i.ibb.co/n54ZFpd/photo.jpg" alt="Destaque 7" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221400%22 height=%22400%22><rect fill=%22%23161616%22 width=%221400%22 height=%22400%22/></svg>'">
-        <div class="gallery-item-overlay"><span data-i18n="highlight">DESTAQUE</span></div>
-      </div>
+    <div class="tabs" id="galleryTabs">
+      <button class="tab-btn active" onclick="switchTab('tudo')" data-i18n="tab_tudo">Tudo</button>
+      <button class="tab-btn" onclick="switchTab('familia-tab')" data-i18n="tab_familia">Família</button>
+      <button class="tab-btn" onclick="switchTab('recepcao')" data-i18n="tab_recepcao">Recepção</button>
+      <button class="tab-btn" onclick="switchTab('convidados-tab')" data-i18n="tab_convidados">Convidados</button>
+      <button class="tab-btn" onclick="switchTab('discurso')" data-i18n="tab_discurso">Discurso</button>
+      <button class="tab-btn" onclick="switchTab('pista')" data-i18n="tab_pista">Pista de Dança</button>
+      <button class="tab-btn" onclick="switchTab('decoracao')" data-i18n="tab_decoracao">Decoração</button>
+    </div>
+    <div id="tab-tudo" class="tab-panel active">
+      <div class="gallery-grid" id="grid-tudo"></div>
+    </div>
+    <div id="tab-familia-tab" class="tab-panel">
+      <div class="gallery-grid" id="grid-familia-tab"></div>
+    </div>
+    <div id="tab-recepcao" class="tab-panel">
+      <div class="gallery-grid" id="grid-recepcao"></div>
+    </div>
+    <div id="tab-convidados-tab" class="tab-panel">
+      <div class="gallery-grid" id="grid-convidados-tab"></div>
+    </div>
+    <div id="tab-discurso" class="tab-panel">
+      <div class="gallery-grid" id="grid-discurso"></div>
+    </div>
+    <div id="tab-pista" class="tab-panel">
+      <div class="gallery-grid" id="grid-pista"></div>
+    </div>
+    <div id="tab-decoracao" class="tab-panel">
+      <div class="gallery-grid" id="grid-decoracao"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div class="contact-strip-text">
+      <div class="section-label" data-i18n="contact_label">Contato</div>
+      <h3 data-i18n="contact_title">ENTRE EM CONTATO</h3>
+    </div>
+    <div class="contact-strip-actions">
+      <a href="https://wa.me/455135231" target="_blank" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:bru9skfilms@gmail.com" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Email
+      </a>
     </div>
   </div>
 
-  <!-- Tabs Gallery -->
-  <div class="section" style="padding-top:0">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-titles">
-        <p class="section-tag" data-i18n="gallery-tag">All Moments · Captured</p>
-        <h2 class="section-title" data-i18n="gallery-title">Galeria Completa</h2>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-bg"></div>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://i.ibb.co/YF8xjXZx/Logo-P002.png" alt="Logo" onerror="this.style.display='none'">
       </div>
-    </div>
-
-    <div class="tabs-nav" id="home-tabs">
-      <button class="tab-btn active" data-tab="tab-familia" data-index="01" data-i18n="nav-family">Família</button>
-      <button class="tab-btn" data-tab="tab-recepcao" data-index="02" data-i18n="tab-reception">Recepção</button>
-      <button class="tab-btn" data-tab="tab-convidados" data-index="03" data-i18n="nav-guests">Convidados</button>
-      <button class="tab-btn" data-tab="tab-discurso" data-index="04" data-i18n="tab-speech">Discurso</button>
-      <button class="tab-btn" data-tab="tab-pista" data-index="05" data-i18n="tab-dance">Pista de Dança</button>
-      <button class="tab-btn" data-tab="tab-decoracao" data-index="06" data-i18n="tab-decor">Decoração</button>
-    </div>
-
-    <!-- TAB: Família -->
-    <div class="tab-pane active" id="tab-familia">
-      <div class="gallery-grid" data-gallery="familia">
-        <!-- Photos from https://ibb.co/album/XZxWyb -->
-        <div class="gallery-item" data-lb="https://i.ibb.co/Xr3dBNj3/Familia001.png">
-          <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22monospace%22 font-size=%2214%22>Família</text></svg>'">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-        <!-- Placeholders — replace src with actual album URLs -->
-        <div class="gallery-item" data-lb="REPLACE_FAMILIA_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_FAMILIA_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_FAMILIA_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_FAMILIA_5">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 5" loading="lazy">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_FAMILIA_6">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Família 6" loading="lazy">
-          <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Recepção -->
-    <div class="tab-pane" id="tab-recepcao">
-      <div class="gallery-grid" data-gallery="recepcao">
-        <!-- Photos from https://ibb.co/album/GsCf42 -->
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_1">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Recepção</text></svg>" alt="Recepção 1" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_5">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 5" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_RECEPCAO_6">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Recepção 6" loading="lazy">
-          <div class="gallery-item-overlay"><span>RECEPÇÃO</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Convidados -->
-    <div class="tab-pane" id="tab-convidados">
-      <div class="gallery-grid" data-gallery="convidados">
-        <!-- Photos from https://ibb.co/album/tLWG71 -->
-        <div class="gallery-item" data-lb="https://i.ibb.co/v6JWnDsb/Convidados023.jpg">
-          <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%23333%22 font-family=%22monospace%22 font-size=%2213%22>Convidados</text></svg>'">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_5">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 5" loading="lazy">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_CONVIDADOS_6">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Convidados 6" loading="lazy">
-          <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Discurso -->
-    <div class="tab-pane" id="tab-discurso">
-      <div class="gallery-grid" data-gallery="discurso">
-        <!-- Photos from https://ibb.co/album/BzfWhJ -->
-        <div class="gallery-item" data-lb="REPLACE_DISCURSO_1">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Discurso</text></svg>" alt="Discurso 1" loading="lazy">
-          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DISCURSO_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DISCURSO_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DISCURSO_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Discurso 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>DISCURSO</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Pista de Dança -->
-    <div class="tab-pane" id="tab-pista">
-      <div class="gallery-grid" data-gallery="pista">
-        <!-- Photos from https://ibb.co/album/SJYY7K -->
-        <div class="gallery-item" data-lb="REPLACE_PISTA_1">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Pista de Dança</text></svg>" alt="Pista 1" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_PISTA_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_PISTA_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_PISTA_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_PISTA_5">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 5" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_PISTA_6">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Pista 6" loading="lazy">
-          <div class="gallery-item-overlay"><span>PISTA DE DANÇA</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Decoração -->
-    <div class="tab-pane" id="tab-decoracao">
-      <div class="gallery-grid" data-gallery="decoracao">
-        <!-- Photos from https://ibb.co/album/wc37kN -->
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_1">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>Decoração</text></svg>" alt="Decoração 1" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_2">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 2" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_3">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 3" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_4">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 4" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_5">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 5" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-        <div class="gallery-item" data-lb="REPLACE_DECORACAO_6">
-          <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23333' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="Decoração 6" loading="lazy">
-          <div class="gallery-item-overlay"><span>DECORAÇÃO</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div><!-- end page-home -->
-
-<!-- ============================================================
-     FAMÍLIA PAGE
-============================================================ -->
-<div class="page" id="page-familia">
-  <div class="inner-hero">
-    <div class="inner-hero-img">
-      <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
-    </div>
-    <div class="inner-hero-text">
-      <p class="page-tag" data-i18n="family-tag">· Chapter 01 · Family</p>
-      <h1 class="page-title" data-i18n="family-title">Família</h1>
-      <p class="page-text" data-i18n="family-text">
-        A família é o <strong>alicerce invisível</strong> que sustenta cada sorriso, cada lágrima e cada celebração. Neste dia tão especial, cada abraço carregou décadas de amor construído em silêncio — nas manhãs corridas, nas noites de carinho, nas histórias contadas à mesa. A família não precisa de palavras para se fazer sentir. <strong>Ela simplesmente está lá.</strong> E é exatamente esse amor incondicional que transformou esta noite numa memória que atravessará gerações.
-      </p>
-      <div class="agent-card">
-        <div class="agent-card-row">
-          <span class="ac-label" data-i18n="ac-event">Event</span>
-          <span class="ac-value">Bar-Mitzvah · 13 Anos</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label" data-i18n="ac-date">Date</span>
-          <span class="ac-value">18 Avril 2026</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label" data-i18n="ac-venue">Venue</span>
-          <span class="ac-value">Salle des Waides · Liège</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-titles">
-        <p class="section-tag" data-i18n="family-gallery-tag">Family Photos</p>
-        <h2 class="section-title" data-i18n="family-gallery-title">Momentos em Família</h2>
-      </div>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item" data-lb="https://i.ibb.co/Xr3dBNj3/Familia001.png">
-        <img src="https://i.ibb.co/Xr3dBNj3/Familia001.png" alt="Família 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P2">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P3">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P4">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P5">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P6">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P7">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_FAMILIA_P8">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>FAMÍLIA</span></div>
-      </div>
-    </div>
-  </div>
-</div><!-- end page-familia -->
-
-<!-- ============================================================
-     ANIVERSARIANTE PAGE
-============================================================ -->
-<div class="page" id="page-aniversariante">
-  <div class="inner-hero">
-    <div class="inner-hero-img">
-      <img src="https://i.ibb.co/yBx2njbW/IMG-1291.jpg" alt="Elad Lyron" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
-    </div>
-    <div class="inner-hero-text">
-      <p class="page-tag" data-i18n="birthday-tag">· Chapter 02 · The Agent</p>
-      <h1 class="page-title">Elad<br>Lyron</h1>
-      <p class="page-text" data-i18n="birthday-text">
-        Há momentos na vida que <strong>marcam o fim de uma era e o início de outra</strong>. Aos 13 anos, Elad Lyron chegou à sua Bar-Mitzvah com o porte de quem já carrega o mundo nos ombros — e a leveza de quem ainda tem toda a vida pela frente. Com elegância e charme dignos de um verdadeiro agente do MIB, ele foi o protagonista de uma noite inesquecível. <strong>O centro de tudo.</strong> A estrela que nunca precisou de holofotes para brilhar.
-      </p>
-      <div class="agent-card">
-        <div class="agent-card-row">
-          <span class="ac-label">Agent</span>
-          <span class="ac-value">Elad-Lyron Carlos Da Silva</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label" data-i18n="ac-rank">Rank</span>
-          <span class="ac-value">13 Ans · Senior Agent</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label">Status</span>
-          <span class="ac-value" style="color:var(--neon)">● AUTHORIZED</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-titles">
-        <p class="section-tag" data-i18n="birthday-gallery-tag">Birthday · The Protagonist</p>
-        <h2 class="section-title" data-i18n="birthday-gallery-title">O Aniversariante</h2>
-      </div>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item" data-lb="https://i.ibb.co/yBx2njbW/IMG-1291.jpg">
-        <img src="https://i.ibb.co/yBx2njbW/IMG-1291.jpg" alt="Elad 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_2">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_3">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_4">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_5">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_6">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_7">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_ANIV_8">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>ELAD LYRON</span></div>
-      </div>
-    </div>
-  </div>
-</div><!-- end page-aniversariante -->
-
-<!-- ============================================================
-     CONVIDADOS PAGE
-============================================================ -->
-<div class="page" id="page-convidados">
-  <div class="inner-hero">
-    <div class="inner-hero-img">
-      <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect fill=%22%23111%22 width=%22800%22 height=%22600%22/></svg>'">
-    </div>
-    <div class="inner-hero-text">
-      <p class="page-tag" data-i18n="guests-tag">· Chapter 03 · The Squad</p>
-      <h1 class="page-title" data-i18n="guests-title">Convidados</h1>
-      <p class="page-text" data-i18n="guests-text">
-        Uma festa só existe de verdade quando <strong>as pessoas certas chegam</strong>. Cada convidado trouxe consigo uma história, uma risada, um abraço que completou este mosaico de afeto. Amigos de infância, familiares de longe, rostos que iluminaram cada canto da sala — todos reunidos para celebrar o <strong>início de uma nova fase</strong> na vida de Elad. Porque as melhores memórias nascem quando estamos rodeados de quem amamos.
-      </p>
-      <div class="agent-card">
-        <div class="agent-card-row">
-          <span class="ac-label" data-i18n="ac-clearance">Clearance</span>
-          <span class="ac-value">Level 1 · Unrestricted</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label">Theme</span>
-          <span class="ac-value">Black & White</span>
-        </div>
-        <div class="agent-card-row">
-          <span class="ac-label">Status</span>
-          <span class="ac-value" style="color:var(--neon)">● PRESENT</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <div class="section-titles">
-        <p class="section-tag" data-i18n="guests-gallery-tag">The Squad · All Agents</p>
-        <h2 class="section-title" data-i18n="guests-gallery-title">Todos os Convidados</h2>
-      </div>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item" data-lb="https://i.ibb.co/v6JWnDsb/Convidados023.jpg">
-        <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados 1" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect fill=%22%23161616%22 width=%22600%22 height=%22450%22/></svg>'">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P2">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P3">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P4">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P5">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P6">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P7">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-      <div class="gallery-item" data-lb="REPLACE_CONV_P8">
-        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect fill='%23161616' width='600' height='450'/><text x='50%' y='50%' text-anchor='middle' fill='%23444' font-family='monospace' font-size='13'>+ Adicionar Foto</text></svg>" alt="" loading="lazy">
-        <div class="gallery-item-overlay"><span>CONVIDADOS</span></div>
-      </div>
-    </div>
-  </div>
-</div><!-- end page-convidados -->
-
-<!-- ============================================================
-     FOOTER (shown on all pages)
-============================================================ -->
-<footer id="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img class="logo-img" src="https://i.ibb.co/7x9bYQNq/B002.png" alt="Logo" style="height:50px;width:auto;object-fit:contain;" onerror="this.style.display='none'">
-      <p class="footer-desc" data-i18n="footer-desc">
-        Capturando momentos que duram para sempre. Fotografia e cinema de eventos únicos.
-      </p>
-    </div>
-    <div>
-      <p class="footer-col-title" data-i18n="footer-nav">Navegação</p>
+      <div class="footer-slogan" data-i18n="footer_slogan">Fotografando memórias que duram para sempre</div>
+      <div class="footer-divider"></div>
       <div class="footer-links">
-        <a href="#" data-page="home" data-i18n="nav-home">Home</a>
-        <a href="#" data-page="familia" data-i18n="nav-family">Família</a>
-        <a href="#" data-page="aniversariante" data-i18n="nav-birthday">Aniversariante</a>
-        <a href="#" data-page="convidados" data-i18n="nav-guests">Convidados</a>
-      </div>
-    </div>
-    <div>
-      <p class="footer-col-title" data-i18n="footer-contact">Contato</p>
-      <div class="footer-links">
-        <a href="https://wa.me/455135231" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          WhatsApp
+        <a href="https://wa.me/455135231" target="_blank" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +455 135 231
         </a>
-        <a href="mailto:bru9skfilms@gmail.com">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:bru9skfilms@gmail.com" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           bru9skfilms@gmail.com
         </a>
-        <a href="https://instagram.com/bru9skfilms" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <a href="https://instagram.com/bru9skfilms" target="_blank" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           @bru9skfilms
         </a>
       </div>
+      <div class="footer-copy">© 2026 Bru9sk Films · Elad Lyron Bar-Mitzvah</div>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2026 <span>Bru9sk Films</span> · <span data-i18n="footer-rights">All rights reserved</span></p>
-    <p><span data-i18n="footer-event">Event</span>: <span>Elad Lyron · Bar-Mitzvah · Liège</span></p>
-  </div>
-</footer>
-
-<!-- ============================================================
-     LIGHTBOX
-============================================================ -->
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-inner">
-    <button class="lb-close" id="lb-close" data-i18n="lb-close">ESC · FECHAR</button>
-    <button class="lb-nav lb-prev" id="lb-prev">&#8592;</button>
-    <img id="lb-img" src="" alt="Lightbox Image">
-    <button class="lb-nav lb-next" id="lb-next">&#8594;</button>
-  </div>
+  </footer>
 </div>
 
-<!-- ============================================================
-     JAVASCRIPT
-============================================================ -->
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE: FAMÍLIA                                -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-familia">
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://i.ibb.co/Xr3dBNj3/Familia001.png')"></div>
+    <div class="page-hero-content">
+      <div class="section-label" data-i18n="nav_home">Home</div>
+      <div class="section-title" data-i18n="familia_title">FAMÍLIA</div>
+    </div>
+  </section>
+
+  <div class="page-text-section">
+    <div class="page-text">
+      <h2 data-i18n="familia_h2">Os Pilares de Tudo</h2>
+      <p data-i18n="familia_p1">A família é o primeiro lar que conhecemos — o lugar onde aprendemos a amar, a crescer e a nos tornar quem somos. Nesta noite especial, cada abraço, cada sorriso e cada lágrima de emoção contou uma história que vai muito além das palavras.</p>
+      <p data-i18n="familia_p2">Estar rodeado daqueles que nos amam incondicionalmente é o maior presente que a vida pode oferecer. A Bar-Mitzvah de Elad não foi apenas uma celebração — foi a confirmação de que ele nunca estará sozinho nessa jornada.</p>
+      <blockquote data-i18n="familia_quote">"A família é onde a vida começa e o amor nunca termina."</blockquote>
+    </div>
+    <div class="page-photo">
+      <img src="https://i.ibb.co/nsGZbYbS/Familia014.png" alt="Família">
+    </div>
+  </div>
+
+  <div class="page-gallery">
+    <div class="page-gallery-title" data-i18n="gallery_familia">Galeria · Família</div>
+    <div class="hscroll"><div class="hscroll-inner" id="hscroll-familia"></div></div>
+  </div>
+
+  <footer>
+    <div class="footer-bg"></div>
+    <div class="footer-content">
+      <div class="footer-logo"><img src="https://i.ibb.co/YF8xjXZx/Logo-P002.png" alt="Logo" onerror="this.style.display='none'"></div>
+      <div class="footer-slogan" data-i18n="footer_slogan">Fotografando memórias que duram para sempre</div>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="https://wa.me/455135231" target="_blank" class="footer-link">WhatsApp</a>
+        <a href="mailto:bru9skfilms@gmail.com" class="footer-link">bru9skfilms@gmail.com</a>
+        <a href="https://instagram.com/bru9skfilms" target="_blank" class="footer-link">@bru9skfilms</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE: ANIVERSARIANTE                         -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-aniversariante">
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://i.ibb.co/ycjFLPwN/IMG-1354.jpg')"></div>
+    <div class="page-hero-content">
+      <div class="section-label" data-i18n="nav_home">Home</div>
+      <div class="section-title" data-i18n="aniv_title">ELAD LYRON</div>
+    </div>
+  </section>
+
+  <div class="page-text-section">
+    <div class="page-photo">
+      <img src="https://i.ibb.co/yBx2njbW/IMG-1291.jpg" alt="Elad Lyron">
+    </div>
+    <div class="page-text">
+      <h2 data-i18n="aniv_h2">O Protagonista da Noite</h2>
+      <p data-i18n="aniv_p1">Elad Lyron chegou a um dos momentos mais importantes de sua vida com uma elegância única. Vestindo o tema Men in Black com toda a sua personalidade, ele mostrou ao mundo que está pronto para escrever os próximos capítulos de sua história.</p>
+      <p data-i18n="aniv_p2">Com olhos que brilhavam de emoção e um sorriso que iluminava cada canto do salão, Elad celebrou não apenas os seus 13 anos, mas também tudo que construiu com dedicação, fé e amor.</p>
+      <blockquote data-i18n="aniv_quote">"Hoje você não é apenas mais velho — você é maior, mais forte, mais você."</blockquote>
+    </div>
+  </div>
+
+  <div class="page-gallery">
+    <div class="page-gallery-title" data-i18n="gallery_aniv">Galeria · Aniversariante</div>
+    <div class="hscroll"><div class="hscroll-inner" id="hscroll-aniversariante"></div></div>
+  </div>
+
+  <footer>
+    <div class="footer-bg"></div>
+    <div class="footer-content">
+      <div class="footer-logo"><img src="https://i.ibb.co/YF8xjXZx/Logo-P002.png" alt="Logo" onerror="this.style.display='none'"></div>
+      <div class="footer-slogan" data-i18n="footer_slogan">Fotografando memórias que duram para sempre</div>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="https://wa.me/455135231" target="_blank" class="footer-link">WhatsApp</a>
+        <a href="mailto:bru9skfilms@gmail.com" class="footer-link">bru9skfilms@gmail.com</a>
+        <a href="https://instagram.com/bru9skfilms" target="_blank" class="footer-link">@bru9skfilms</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE: CONVIDADOS                             -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page" id="page-convidados">
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://i.ibb.co/rRVq34cf/Convidados016.jpg')"></div>
+    <div class="page-hero-content">
+      <div class="section-label" data-i18n="nav_home">Home</div>
+      <div class="section-title" data-i18n="conv_title">CONVIDADOS</div>
+    </div>
+  </section>
+
+  <div class="page-text-section">
+    <div class="page-text">
+      <h2 data-i18n="conv_h2">A Alegria de Cada Presença</h2>
+      <p data-i18n="conv_p1">Uma celebração só é verdadeiramente especial quando rodeada das pessoas certas. Cada convidado trouxe consigo uma história, um vínculo, uma parte da trajetória de Elad. Juntos, eles transformaram a noite em algo indescritível.</p>
+      <p data-i18n="conv_p2">Rostos sorridentes, danças sem fim e conversas emocionadas preencheram cada momento. A energia daquela noite foi alimentada pelo amor genuíno de todos que estiveram presentes.</p>
+      <blockquote data-i18n="conv_quote">"A alegria multiplicada é a mais bonita de todas."</blockquote>
+    </div>
+    <div class="page-photo">
+      <img src="https://i.ibb.co/v6JWnDsb/Convidados023.jpg" alt="Convidados">
+    </div>
+  </div>
+
+  <div class="page-gallery">
+    <div class="page-gallery-title" data-i18n="gallery_conv">Galeria · Convidados</div>
+    <div class="hscroll"><div class="hscroll-inner" id="hscroll-convidados"></div></div>
+  </div>
+
+  <footer>
+    <div class="footer-bg"></div>
+    <div class="footer-content">
+      <div class="footer-logo"><img src="https://i.ibb.co/YF8xjXZx/Logo-P002.png" alt="Logo" onerror="this.style.display='none'"></div>
+      <div class="footer-slogan" data-i18n="footer_slogan">Fotografando memórias que duram para sempre</div>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="https://wa.me/455135231" target="_blank" class="footer-link">WhatsApp</a>
+        <a href="mailto:bru9skfilms@gmail.com" class="footer-link">bru9skfilms@gmail.com</a>
+        <a href="https://instagram.com/bru9skfilms" target="_blank" class="footer-link">@bru9skfilms</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
 <script>
-// ============================================================
-// i18n Translations
-// ============================================================
-const translations = {
+// ─── DATA ─────────────────────────────────────────────────────────
+const photos = {
+  highlights: [
+    'https://i.ibb.co/5Wg2PgK2/d001.jpg',
+    'https://i.ibb.co/pByMHmCL/d002.jpg',
+    'https://i.ibb.co/HTJrZF5v/d003.jpg',
+    'https://i.ibb.co/Mkndd96W/d004.jpg',
+    'https://i.ibb.co/RpKnw9Gs/d006.jpg',
+    'https://i.ibb.co/k2NLxhRN/d007.jpg',
+    'https://i.ibb.co/zWpF71T8/d008.jpg',
+    'https://i.ibb.co/N2V49VkT/d009.jpg',
+    'https://i.ibb.co/ynxCGsy4/d016.jpg'
+  ],
+  aniversariante: [
+    'https://i.ibb.co/9HjKZpmW/IMG-1248.jpg','https://i.ibb.co/d0RLDQDV/IMG-1247.jpg',
+    'https://i.ibb.co/vxc0Gc0X/IMG-1250.jpg','https://i.ibb.co/yBx2njbW/IMG-1291.jpg',
+    'https://i.ibb.co/CK178tgK/IMG-1292.jpg','https://i.ibb.co/fz1N5vVv/IMG-1297.jpg',
+    'https://i.ibb.co/5gC2FcNb/IMG-1338.jpg','https://i.ibb.co/8LHt4HyX/IMG-1340.jpg',
+    'https://i.ibb.co/qL17pywN/IMG-1341.jpg','https://i.ibb.co/cc20rnnK/IMG-1343.jpg',
+    'https://i.ibb.co/TBPHxbCr/IMG-1344.jpg','https://i.ibb.co/S41HKgRG/IMG-1345.jpg',
+    'https://i.ibb.co/3Y7mk7MG/IMG-1346.jpg','https://i.ibb.co/S4WV7FM3/IMG-1349.jpg',
+    'https://i.ibb.co/ycjFLPwN/IMG-1354.jpg','https://i.ibb.co/9k4VxCft/IMG-1357.jpg',
+    'https://i.ibb.co/MWXgR0Z/IMG-1358.jpg','https://i.ibb.co/MkmFYhP5/IMG-1359.jpg',
+    'https://i.ibb.co/CT4NfLC/IMG-1361.jpg','https://i.ibb.co/vCJLypcp/IMG-1364.jpg',
+    'https://i.ibb.co/8gYXFrzq/IMG-1365.jpg','https://i.ibb.co/7TdyhyP/IMG-1366.jpg',
+    'https://i.ibb.co/CswWfKdL/IMG-1367.jpg','https://i.ibb.co/JFFML93b/IMG-1372.jpg',
+    'https://i.ibb.co/rG348m9g/IMG-1382.jpg','https://i.ibb.co/xtFGKFHn/IMG-1384.jpg',
+    'https://i.ibb.co/XxSsx1mS/IMG-1391.jpg','https://i.ibb.co/Jj8YhMJd/IMG-1400.jpg'
+  ],
+  convidados: [
+    'https://i.ibb.co/fzvWyMdj/Convidados001.jpg','https://i.ibb.co/Z63nYy1h/Convidados002.jpg',
+    'https://i.ibb.co/XrZ93bLX/Convidados003.jpg','https://i.ibb.co/Q3524RgP/Convidados004.jpg',
+    'https://i.ibb.co/hx0J97RH/Convidados005.jpg','https://i.ibb.co/d0CFJydD/Convidados006.jpg',
+    'https://i.ibb.co/jkvzhBpW/Convidados007.jpg','https://i.ibb.co/93ZgbHMy/Convidados008.jpg',
+    'https://i.ibb.co/nMTPqNpL/Convidados009.jpg','https://i.ibb.co/qLtwjx5w/Convidados011.jpg',
+    'https://i.ibb.co/0jTGhPLM/Convidados010.png','https://i.ibb.co/Y4sPHtgS/Convidados012.jpg',
+    'https://i.ibb.co/whQkvLZf/Convidados013.jpg','https://i.ibb.co/3yLvppJr/Convidados014.jpg',
+    'https://i.ibb.co/hxvRkWjy/Convidados015.jpg','https://i.ibb.co/rRVq34cf/Convidados016.jpg',
+    'https://i.ibb.co/CKcj20xT/Convidados017.jpg','https://i.ibb.co/snqFcMD/Convidados018.jpg',
+    'https://i.ibb.co/KcvWJ0rY/Convidados019.jpg','https://i.ibb.co/spPG2jYM/Convidados020.jpg',
+    'https://i.ibb.co/SwqmC9Qr/Convidados021.jpg','https://i.ibb.co/39ktrW10/Convidados022.jpg',
+    'https://i.ibb.co/v6JWnDsb/Convidados023.jpg','https://i.ibb.co/k6vx8tss/Convidados024.jpg',
+    'https://i.ibb.co/zhGJgLPw/Convidados025.jpg','https://i.ibb.co/RkKPDCCt/Convidados026.jpg',
+    'https://i.ibb.co/hR4YMCQN/Convidados027.jpg','https://i.ibb.co/Y4TZW1J6/Convidados028.jpg',
+    'https://i.ibb.co/xtDhZg5T/Convidados029.jpg','https://i.ibb.co/nsZhmsmH/Convidados030.jpg',
+    'https://i.ibb.co/v6Vy0LHK/Convidados031.jpg'
+  ],
+  decoracao: [
+    'https://i.ibb.co/Zpnnz4PS/20260418-181402.jpg','https://i.ibb.co/hFq9zqL5/20260418-181408.jpg',
+    'https://i.ibb.co/NnN2kDK9/20260418-181543.jpg','https://i.ibb.co/Y4Tspm2k/20260418-181419.jpg',
+    'https://i.ibb.co/zTwWZ3mB/20260418-181816.jpg','https://i.ibb.co/Gv1Y9fHP/20260418-181810.jpg',
+    'https://i.ibb.co/Q7fqZCwX/20260418-181828.jpg','https://i.ibb.co/MkzNj9Kh/20260418-181837.jpg',
+    'https://i.ibb.co/cKdvxxBq/20260418-182445.jpg','https://i.ibb.co/wN9Sj9Mk/20260418-182457.jpg',
+    'https://i.ibb.co/d0Vdzw78/Elad-00.jpg','https://i.ibb.co/whjM9hPf/IMG-1227.jpg',
+    'https://i.ibb.co/JwmWQtmD/Elad-00-1.jpg','https://i.ibb.co/6c6VvZdD/IMG-1229.jpg',
+    'https://i.ibb.co/gL4BgB03/IMG-1231.jpg','https://i.ibb.co/cS7Qxr0w/IMG-1234.jpg',
+    'https://i.ibb.co/zh8115k7/IMG-1232.jpg','https://i.ibb.co/CKQyP75M/IMG-1236.jpg',
+    'https://i.ibb.co/ZD8LQKg/IMG-1235.jpg','https://i.ibb.co/BHgDD02Q/IMG-1238.jpg',
+    'https://i.ibb.co/XkJLrZT3/IMG-1237.jpg','https://i.ibb.co/Zp3Jx4xy/IMG-1240.jpg',
+    'https://i.ibb.co/1tNpW8Zy/IMG-1244.jpg','https://i.ibb.co/CFrgtw2/IMG-1251.jpg',
+    'https://i.ibb.co/mVbmqSSY/IMG-1252.jpg','https://i.ibb.co/hJvpzLh6/IMG-1254.jpg',
+    'https://i.ibb.co/67bYQsxW/IMG-1255.jpg','https://i.ibb.co/j9zwBdd4/IMG-1511.jpg',
+    'https://i.ibb.co/GvxPRNtx/IMG-1512.jpg','https://i.ibb.co/whQ4gV39/IMG-1513.jpg',
+    'https://i.ibb.co/5ZJK7fY/IMG-1514.jpg','https://i.ibb.co/Gqvt0qz/IMG-1515.jpg',
+    'https://i.ibb.co/7JyzbNtN/IMG-1516.jpg','https://i.ibb.co/HL9gbmZP/IMG-1257.jpg',
+    'https://i.ibb.co/pFQ1k5t/IMG-1256.jpg','https://i.ibb.co/WpP4z0h2/IMG-1260.jpg',
+    'https://i.ibb.co/S4KMZB6W/IMG-1263.jpg'
+  ],
+  recepcao: [
+    'https://i.ibb.co/hFYNHgpy/IMG-1285.jpg','https://i.ibb.co/Ndn36gqB/IMG-1284.jpg',
+    'https://i.ibb.co/Y5wZPNv/IMG-1286.jpg','https://i.ibb.co/27w7wFXH/IMG-1300.jpg',
+    'https://i.ibb.co/GQ7ZfVM2/IMG-1301.jpg','https://i.ibb.co/G49SrC2y/IMG-1302.jpg',
+    'https://i.ibb.co/KcmLnxX0/IMG-1303.jpg','https://i.ibb.co/pvfkrxqT/IMG-1304.jpg',
+    'https://i.ibb.co/Fk7hxxyb/IMG-1305.jpg','https://i.ibb.co/YTwWHwqh/IMG-1306.jpg',
+    'https://i.ibb.co/dJp1v8Rd/IMG-1307.jpg','https://i.ibb.co/Dgf76ZXM/IMG-1308.jpg',
+    'https://i.ibb.co/n8trk8mD/IMG-1309.jpg','https://i.ibb.co/q3JTFBDT/IMG-1310.jpg',
+    'https://i.ibb.co/prxv9rMv/IMG-1314.jpg','https://i.ibb.co/C3FLtgxC/IMG-1316.jpg',
+    'https://i.ibb.co/hRJtrJMh/IMG-1318.jpg','https://i.ibb.co/FkC0gwmJ/20260418-190205.jpg',
+    'https://i.ibb.co/ZRdZHc4z/20260418-190234.jpg','https://i.ibb.co/MDCKgJ6d/20260418-190238.jpg',
+    'https://i.ibb.co/vxDmQrQs/20260418-195851.jpg','https://i.ibb.co/bnwdFL8/IMG-1323.jpg',
+    'https://i.ibb.co/Nv3hJnJ/IMG-1324.jpg','https://i.ibb.co/ZRqc0J31/IMG-1325.jpg',
+    'https://i.ibb.co/GfJDdggv/IMG-1329.jpg','https://i.ibb.co/wFWJ69LY/IMG-1330.jpg',
+    'https://i.ibb.co/DfyzP2b3/IMG-1331.jpg','https://i.ibb.co/Mxg4g2b0/IMG-1332.jpg',
+    'https://i.ibb.co/84mn6R5h/IMG-1333.jpg','https://i.ibb.co/Mkn7M0W8/IMG-1334.jpg',
+    'https://i.ibb.co/jPsTPskj/IMG-1337.jpg','https://i.ibb.co/Rkz1wMBH/IMG-1264.jpg',
+    'https://i.ibb.co/67NK7c1k/IMG-1272.jpg','https://i.ibb.co/zhMnwtph/IMG-1273.jpg',
+    'https://i.ibb.co/nNFf4G2n/IMG-1287.jpg','https://i.ibb.co/6JN5sBZc/IMG-1299.jpg',
+    'https://i.ibb.co/9kcbw7Js/IMG-1311.jpg','https://i.ibb.co/V060zpKm/IMG-1312.jpg',
+    'https://i.ibb.co/k2d4nTZ8/IMG-1313.jpg','https://i.ibb.co/5ggrZZ1H/IMG-1321.jpg',
+    'https://i.ibb.co/Ps71cTQ6/IMG-1336.jpg'
+  ],
+  pista: [
+    'https://i.ibb.co/0pFnCS9s/20260418-195859.jpg','https://i.ibb.co/xkntxtr/20260418-195904.jpg',
+    'https://i.ibb.co/Nd4b3v50/20260418-195907.jpg','https://i.ibb.co/9HYKg6rY/20260418-195910.jpg',
+    'https://i.ibb.co/d09YZdqn/20260418-195921.jpg','https://i.ibb.co/bgMGRV7m/20260418-195924.jpg',
+    'https://i.ibb.co/KjKg6sK7/20260418-200045.jpg','https://i.ibb.co/BHrJGksG/20260418-200044.jpg',
+    'https://i.ibb.co/3Y5pwLYQ/20260418-200050.jpg','https://i.ibb.co/gbdx703t/20260418-200153.jpg',
+    'https://i.ibb.co/gMDYGJqF/20260418-200158.jpg','https://i.ibb.co/4Rwh2zZY/20260418-200208.jpg',
+    'https://i.ibb.co/HDgWSVrN/20260418-200212.jpg','https://i.ibb.co/274x6V1p/20260418-200358.jpg',
+    'https://i.ibb.co/Df4S830t/20260418-200220.jpg','https://i.ibb.co/KzQyNQR4/20260418-200450.jpg',
+    'https://i.ibb.co/XxRS5nT7/20260418-200457.jpg','https://i.ibb.co/671VCCSf/20260418-200611.jpg',
+    'https://i.ibb.co/8LZqJ4bQ/20260418-200848.jpg','https://i.ibb.co/Pv2b0JRR/20260418-200841.jpg',
+    'https://i.ibb.co/PsRZgWDV/20260418-200936.jpg','https://i.ibb.co/zTx08PCM/20260418-200931.jpg',
+    'https://i.ibb.co/PZXP26y5/20260418-201101.jpg','https://i.ibb.co/YTcs14Cc/20260418-201220.jpg',
+    'https://i.ibb.co/RkVtVmmW/dance001.png','https://i.ibb.co/rGpWTq0w/Dance002.png',
+    'https://i.ibb.co/JFkBytfX/Dance004.jpg','https://i.ibb.co/dzcjwvP/Dance003.png',
+    'https://i.ibb.co/9HM6xtHr/Dance005.png','https://i.ibb.co/nqJQYVcp/Dance006.png'
+  ],
+  familia: [
+    'https://i.ibb.co/sd54BZ3y/20260418-222436.jpg','https://i.ibb.co/xqqpj2wJ/20260418-222427.jpg',
+    'https://i.ibb.co/KpdkXSqr/20260418-222450.jpg','https://i.ibb.co/cchLcNfp/20260418-222454.jpg',
+    'https://i.ibb.co/C5xvDmsL/IMG-1274.jpg','https://i.ibb.co/PsHH8C0X/IMG-1275.jpg',
+    'https://i.ibb.co/nMHFpQ2j/IMG-1276.jpg','https://i.ibb.co/Y4RPTFZN/IMG-1277.jpg',
+    'https://i.ibb.co/DxZVJNF/IMG-1279.jpg','https://i.ibb.co/gMynmFb1/IMG-1280.jpg',
+    'https://i.ibb.co/NgQLGd0G/IMG-1281.jpg','https://i.ibb.co/mrrhhPDG/IMG-1282.jpg',
+    'https://i.ibb.co/tpTDb3nn/IMG-1283.jpg','https://i.ibb.co/RTXsYYJh/IMG-1322.jpg',
+    'https://i.ibb.co/Xr3dBNj3/Familia001.png'
+  ],
+  discurso: [
+    'https://i.ibb.co/Y4tmr207/20260418-202446.jpg','https://i.ibb.co/pvLhBSF2/20260418-202435.jpg',
+    'https://i.ibb.co/YTKP6WWM/20260418-202704.jpg','https://i.ibb.co/vC0h06VZ/20260418-202449.jpg',
+    'https://i.ibb.co/20D0BHBy/20260418-202709.jpg','https://i.ibb.co/zVLBgMV1/20260418-202720.jpg',
+    'https://i.ibb.co/zW0pWVgT/20260418-202817.jpg','https://i.ibb.co/vC4rynVS/20260418-202820.jpg',
+    'https://i.ibb.co/nNGxM84S/20260418-202859.jpg','https://i.ibb.co/JjC50kyy/20260418-202920.jpg',
+    'https://i.ibb.co/JW6dw3Mr/20260418-202922.jpg','https://i.ibb.co/60nmZP9Y/20260418-220129.jpg',
+    'https://i.ibb.co/Nd5rS5XW/20260418-220147.jpg','https://i.ibb.co/3b698LW/20260418-221328.jpg',
+    'https://i.ibb.co/twjPtzfX/20260418-221339.jpg','https://i.ibb.co/j9wQFBBN/20260418-221357.jpg',
+    'https://i.ibb.co/zTjH4C8S/20260418-221502.jpg','https://i.ibb.co/wFkmJwRK/20260418-221457.jpg',
+    'https://i.ibb.co/d1c6KF6/20260418-225902.jpg','https://i.ibb.co/3YGzT0JP/20260418-225911.jpg',
+    'https://i.ibb.co/27Rmw3tB/IMG-1434.jpg','https://i.ibb.co/7dVZbHpy/IMG-1435.jpg',
+    'https://i.ibb.co/9993mPwX/IMG-1436.jpg','https://i.ibb.co/gM2CKDw5/IMG-1438.jpg',
+    'https://i.ibb.co/mdZCK5p/IMG-1439.jpg','https://i.ibb.co/pBfYKxkY/IMG-1440.jpg',
+    'https://i.ibb.co/pvGBD499/IMG-1442.jpg','https://i.ibb.co/BMghrzN/IMG-1444.jpg',
+    'https://i.ibb.co/Zz7p6q9y/IMG-1445.jpg','https://i.ibb.co/7xBnx1JJ/IMG-1447.jpg',
+    'https://i.ibb.co/DDTFtM53/IMG-1452.jpg','https://i.ibb.co/VcWgtvPD/IMG-1455.jpg',
+    'https://i.ibb.co/35K3cxz2/IMG-1461.jpg','https://i.ibb.co/v6gpqc0d/IMG-1522.jpg',
+    'https://i.ibb.co/nsfWLdbD/IMG-1528.jpg','https://i.ibb.co/5hHQ5Cmz/IMG-1530.jpg',
+    'https://i.ibb.co/Ng21c1nJ/IMG-1531.jpg','https://i.ibb.co/W4ybHB3p/IMG-1533.jpg',
+    'https://i.ibb.co/FbjkTm7y/IMG-1542.jpg','https://i.ibb.co/4ZryGjB2/IMG-1544.jpg',
+    'https://i.ibb.co/FqsxsMJm/IMG-1551.jpg','https://i.ibb.co/gF4YKLM6/IMG-1554.jpg',
+    'https://i.ibb.co/xtPX6L9T/IMG-1555.jpg','https://i.ibb.co/4n60Zfk5/IMG-1557.jpg',
+    'https://i.ibb.co/27KKWxTc/IMG-1559.jpg','https://i.ibb.co/v6WxXgY1/IMG-1560.jpg',
+    'https://i.ibb.co/TqkCjhVx/IMG-1566.jpg','https://i.ibb.co/4wKHhfsr/IMG-1567.jpg'
+  ]
+};
+
+// ─── TRANSLATIONS ─────────────────────────────────────────────────
+const i18n = {
   pt: {
-    'logo-tag': 'Photography & Cinema',
-    'nav-home': 'Home', 'nav-family': 'Família', 'nav-birthday': 'Aniversariante', 'nav-guests': 'Convidados',
-    'hero-badge': 'Authorized & Certified · MIB Senior Agent',
-    'hero-subtitle': 'Bar-Mitzvah · Men in Black · 18 Avril 2026',
-    'hero-label-event': 'Evento', 'hero-val-event': 'Bar-Mitzvah',
-    'hero-label-theme': 'Tema', 'hero-label-date': 'Data', 'hero-label-local': 'Local',
-    'scroll': 'Scroll',
-    'highlights-tag': 'Galeria · Melhores Fotos', 'highlights-title': 'Destaques',
-    'highlight': 'DESTAQUE',
-    'gallery-tag': 'Todos os Momentos · Capturados', 'gallery-title': 'Galeria Completa',
-    'tab-reception': 'Recepção', 'tab-speech': 'Discurso', 'tab-dance': 'Pista de Dança', 'tab-decor': 'Decoração',
-    'family-tag': '· Capítulo 01 · Família',
-    'family-title': 'Família',
-    'family-text': 'A família é o <strong>alicerce invisível</strong> que sustenta cada sorriso, cada lágrima e cada celebração. Neste dia tão especial, cada abraço carregou décadas de amor construído em silêncio — nas manhãs corridas, nas noites de carinho, nas histórias contadas à mesa. A família não precisa de palavras para se fazer sentir. <strong>Ela simplesmente está lá.</strong>',
-    'family-gallery-tag': 'Fotos em Família', 'family-gallery-title': 'Momentos em Família',
-    'birthday-tag': '· Capítulo 02 · O Agente',
-    'birthday-text': 'Há momentos na vida que <strong>marcam o fim de uma era e o início de outra</strong>. Aos 13 anos, Elad Lyron chegou à sua Bar-Mitzvah com o porte de quem já carrega o mundo nos ombros — e a leveza de quem ainda tem toda a vida pela frente. Com elegância digna de um verdadeiro agente MIB, ele foi o protagonista de uma noite inesquecível. <strong>O centro de tudo.</strong>',
-    'birthday-gallery-tag': 'O Aniversariante · Protagonista', 'birthday-gallery-title': 'O Aniversariante',
-    'guests-tag': '· Capítulo 03 · Os Convidados',
-    'guests-title': 'Convidados',
-    'guests-text': 'Uma festa só existe de verdade quando <strong>as pessoas certas chegam</strong>. Cada convidado trouxe consigo uma história, uma risada, um abraço que completou este mosaico de afeto. Amigos de infância, familiares de longe, todos reunidos para celebrar o <strong>início de uma nova fase</strong> na vida de Elad.',
-    'guests-gallery-tag': 'Os Convidados · Todos os Agentes', 'guests-gallery-title': 'Todos os Convidados',
-    'ac-event': 'Evento', 'ac-date': 'Data', 'ac-venue': 'Local', 'ac-rank': 'Posto', 'ac-clearance': 'Clearance',
-    'footer-desc': 'Capturando momentos que duram para sempre. Fotografia e cinema de eventos únicos.',
-    'footer-nav': 'Navegação', 'footer-contact': 'Contato', 'footer-rights': 'Todos os direitos reservados', 'footer-event': 'Evento',
-    'lb-close': 'ESC · FECHAR'
+    nav_home:'Home', nav_familia:'Família', nav_aniversariante:'Aniversariante', nav_convidados:'Convidados',
+    hero_eyebrow:'Bar-Mitzvah · Men in Black · 2026',
+    hero_subtitle:'Uma noite inesquecível registrada para sempre',
+    hero_date:'18 de Abril de 2026 · Bar-Mitzvah',
+    scroll:'Scroll',
+    highlights_label:'Slideshow', highlights_title:'DESTAQUES', highlights_sub:'Os melhores momentos da noite',
+    album_label:'Álbum Completo', album_title:'GALERIA', album_sub:'Cada momento, cada emoção',
+    tab_tudo:'Tudo', tab_familia:'Família', tab_recepcao:'Recepção', tab_convidados:'Convidados',
+    tab_discurso:'Discurso', tab_pista:'Pista de Dança', tab_decoracao:'Decoração',
+    contact_label:'Contato', contact_title:'ENTRE EM CONTATO',
+    footer_slogan:'Fotografando memórias que duram para sempre',
+    familia_title:'FAMÍLIA', familia_h2:'Os Pilares de Tudo',
+    familia_p1:'A família é o primeiro lar que conhecemos — o lugar onde aprendemos a amar, a crescer e a nos tornar quem somos. Nesta noite especial, cada abraço, cada sorriso e cada lágrima de emoção contou uma história.',
+    familia_p2:'Estar rodeado daqueles que nos amam incondicionalmente é o maior presente que a vida pode oferecer. A Bar-Mitzvah de Elad confirmou que ele nunca estará sozinho nessa jornada.',
+    familia_quote:'"A família é onde a vida começa e o amor nunca termina."',
+    gallery_familia:'Galeria · Família',
+    aniv_title:'ELAD LYRON', aniv_h2:'O Protagonista da Noite',
+    aniv_p1:'Elad Lyron chegou a um dos momentos mais importantes de sua vida com uma elegância única. Vestindo o tema Men in Black com toda a sua personalidade, ele mostrou ao mundo que está pronto.',
+    aniv_p2:'Com olhos que brilhavam de emoção e um sorriso que iluminava cada canto do salão, Elad celebrou não apenas os seus 13 anos, mas tudo que construiu com dedicação, fé e amor.',
+    aniv_quote:'"Hoje você não é apenas mais velho — você é maior, mais forte, mais você."',
+    gallery_aniv:'Galeria · Aniversariante',
+    conv_title:'CONVIDADOS', conv_h2:'A Alegria de Cada Presença',
+    conv_p1:'Uma celebração só é verdadeiramente especial quando rodeada das pessoas certas. Cada convidado trouxe consigo uma história, um vínculo, uma parte da trajetória de Elad.',
+    conv_p2:'Rostos sorridentes, danças sem fim e conversas emocionadas preencheram cada momento. A energia daquela noite foi alimentada pelo amor genuíno de todos presentes.',
+    conv_quote:'"A alegria multiplicada é a mais bonita de todas."',
+    gallery_conv:'Galeria · Convidados'
   },
   fr: {
-    'logo-tag': 'Photographie & Cinéma',
-    'nav-home': 'Accueil', 'nav-family': 'Famille', 'nav-birthday': "L'Anniversaire", 'nav-guests': 'Invités',
-    'hero-badge': 'Autorisé & Certifié · Agent Senior MIB',
-    'hero-subtitle': 'Bar-Mitsvah · Men in Black · 18 Avril 2026',
-    'hero-label-event': 'Événement', 'hero-val-event': 'Bar-Mitsvah',
-    'hero-label-theme': 'Thème', 'hero-label-date': 'Date', 'hero-label-local': 'Lieu',
-    'scroll': 'Défiler',
-    'highlights-tag': 'Galerie · Meilleures Photos', 'highlights-title': 'Points forts',
-    'highlight': 'À LA UNE',
-    'gallery-tag': 'Tous les moments · Capturés', 'gallery-title': 'Galerie Complète',
-    'tab-reception': 'Réception', 'tab-speech': 'Discours', 'tab-dance': 'Piste de Danse', 'tab-decor': 'Décoration',
-    'family-tag': '· Chapitre 01 · Famille',
-    'family-title': 'Famille',
-    'family-text': 'La famille est le <strong>fondement invisible</strong> qui soutient chaque sourire, chaque larme et chaque célébration. En ce jour si spécial, chaque embrassade portait des décennies d\'amour bâti en silence. La famille n\'a pas besoin de mots pour se faire sentir. <strong>Elle est simplement là.</strong>',
-    'family-gallery-tag': 'Photos de Famille', 'family-gallery-title': 'Moments en Famille',
-    'birthday-tag': '· Chapitre 02 · L\'Agent',
-    'birthday-text': 'Il y a des moments dans la vie qui <strong>marquent la fin d\'une ère et le début d\'une autre</strong>. À 13 ans, Elad Lyron est arrivé à sa Bar-Mitsvah avec l\'allure de quelqu\'un qui porte déjà le monde sur ses épaules. Avec l\'élégance digne d\'un véritable agent MIB, il a été le protagoniste d\'une soirée inoubliable. <strong>Le centre de tout.</strong>',
-    'birthday-gallery-tag': "L'Anniversaire · Le Protagoniste", 'birthday-gallery-title': "L'Anniversaire",
-    'guests-tag': '· Chapitre 03 · Les Invités',
-    'guests-title': 'Invités',
-    'guests-text': 'Une fête n\'existe vraiment que lorsque <strong>les bonnes personnes arrivent</strong>. Chaque invité a apporté une histoire, un rire, une étreinte qui a complété cette mosaïque d\'affection. Tous réunis pour célébrer le <strong>début d\'une nouvelle étape</strong> dans la vie d\'Elad.',
-    'guests-gallery-tag': 'Les Invités · Tous les Agents', 'guests-gallery-title': 'Tous les Invités',
-    'ac-event': 'Événement', 'ac-date': 'Date', 'ac-venue': 'Lieu', 'ac-rank': 'Grade', 'ac-clearance': 'Autorisation',
-    'footer-desc': 'Capturer des moments qui durent pour toujours. Photographie et cinéma d\'événements uniques.',
-    'footer-nav': 'Navigation', 'footer-contact': 'Contact', 'footer-rights': 'Tous droits réservés', 'footer-event': 'Événement',
-    'lb-close': 'ESC · FERMER'
+    nav_home:'Accueil', nav_familia:'Famille', nav_aniversariante:'Bar-Mitsvah', nav_convidados:'Invités',
+    hero_eyebrow:'Bar-Mitsva · Men in Black · 2026',
+    hero_subtitle:'Une nuit inoubliable capturée pour toujours',
+    hero_date:'18 Avril 2026 · Bar-Mitsva',
+    scroll:'Défiler',
+    highlights_label:'Diaporama', highlights_title:'TEMPS FORTS', highlights_sub:'Les meilleurs moments de la soirée',
+    album_label:'Album Complet', album_title:'GALERIE', album_sub:'Chaque instant, chaque émotion',
+    tab_tudo:'Tout', tab_familia:'Famille', tab_recepcao:'Réception', tab_convidados:'Invités',
+    tab_discurso:'Discours', tab_pista:'Piste de Danse', tab_decoracao:'Décoration',
+    contact_label:'Contact', contact_title:'CONTACTEZ-NOUS',
+    footer_slogan:'Photographier des souvenirs qui durent éternellement',
+    familia_title:'FAMILLE', familia_h2:'Les Piliers de Tout',
+    familia_p1:"La famille est le premier foyer que nous connaissons — l'endroit où nous apprenons à aimer, à grandir. Cette nuit spéciale, chaque étreinte et chaque sourire ont raconté une belle histoire.",
+    familia_p2:"Être entouré de ceux qui nous aiment inconditionnellement est le plus grand cadeau. La Bar-Mitsva d'Elad a confirmé qu'il ne sera jamais seul dans ce voyage.",
+    familia_quote:'"La famille, c\'est là où la vie commence et où l\'amour ne finit jamais."',
+    gallery_familia:'Galerie · Famille',
+    aniv_title:'ELAD LYRON', aniv_h2:'Le Protagoniste de la Soirée',
+    aniv_p1:"Elad Lyron est arrivé à l'un des moments les plus importants de sa vie avec une élégance unique. Portant le thème Men in Black avec toute sa personnalité, il a montré au monde qu'il est prêt.",
+    aniv_p2:"Avec des yeux qui brillaient d'émotion, Elad a célébré non seulement ses 13 ans, mais tout ce qu'il a construit avec dévotion, foi et amour.",
+    aniv_quote:'"Aujourd\'hui tu n\'es pas seulement plus âgé — tu es plus grand, plus fort, plus toi."',
+    gallery_aniv:'Galerie · Bar-Mitsva',
+    conv_title:'INVITÉS', conv_h2:'La Joie de Chaque Présence',
+    conv_p1:"Une célébration n'est vraiment spéciale que lorsqu'elle est entourée des bonnes personnes. Chaque invité a apporté une histoire, un lien, une partie du parcours d'Elad.",
+    conv_p2:"Des visages souriants, des danses sans fin et des conversations émouvantes ont rempli chaque instant. L'énergie de cette nuit a été alimentée par l'amour sincère de tous.",
+    conv_quote:'"La joie partagée est la plus belle de toutes."',
+    gallery_conv:'Galerie · Invités'
   },
   en: {
-    'logo-tag': 'Photography & Cinema',
-    'nav-home': 'Home', 'nav-family': 'Family', 'nav-birthday': 'Birthday', 'nav-guests': 'Guests',
-    'hero-badge': 'Authorized & Certified · MIB Senior Agent',
-    'hero-subtitle': 'Bar-Mitzvah · Men in Black · April 18, 2026',
-    'hero-label-event': 'Event', 'hero-val-event': 'Bar-Mitzvah',
-    'hero-label-theme': 'Theme', 'hero-label-date': 'Date', 'hero-label-local': 'Venue',
-    'scroll': 'Scroll',
-    'highlights-tag': 'Gallery · Best Shots', 'highlights-title': 'Highlights',
-    'highlight': 'HIGHLIGHT',
-    'gallery-tag': 'All Moments · Captured', 'gallery-title': 'Full Gallery',
-    'tab-reception': 'Reception', 'tab-speech': 'Speech', 'tab-dance': 'Dance Floor', 'tab-decor': 'Decoration',
-    'family-tag': '· Chapter 01 · Family',
-    'family-title': 'Family',
-    'family-text': 'Family is the <strong>invisible foundation</strong> that sustains every smile, every tear, and every celebration. On this very special day, every embrace carried decades of love built in silence — in busy mornings, in tender nights, in stories shared at the table. Family doesn\'t need words to make itself felt. <strong>It is simply there.</strong>',
-    'family-gallery-tag': 'Family Photos', 'family-gallery-title': 'Family Moments',
-    'birthday-tag': '· Chapter 02 · The Agent',
-    'birthday-text': 'There are moments in life that <strong>mark the end of one era and the beginning of another</strong>. At 13 years old, Elad Lyron arrived at his Bar-Mitzvah with the bearing of someone who already carries the world on his shoulders. With elegance worthy of a true MIB agent, he was the protagonist of an unforgettable night. <strong>The center of everything.</strong>',
-    'birthday-gallery-tag': 'Birthday · The Protagonist', 'birthday-gallery-title': 'The Birthday Boy',
-    'guests-tag': '· Chapter 03 · The Squad',
-    'guests-title': 'Guests',
-    'guests-text': 'A party truly exists only when <strong>the right people arrive</strong>. Each guest brought a story, a laugh, an embrace that completed this mosaic of affection. Childhood friends, faraway relatives — all gathered to celebrate the <strong>beginning of a new chapter</strong> in Elad\'s life.',
-    'guests-gallery-tag': 'The Squad · All Agents', 'guests-gallery-title': 'All Guests',
-    'ac-event': 'Event', 'ac-date': 'Date', 'ac-venue': 'Venue', 'ac-rank': 'Rank', 'ac-clearance': 'Clearance',
-    'footer-desc': 'Capturing moments that last forever. Photography and cinema for unique events.',
-    'footer-nav': 'Navigation', 'footer-contact': 'Contact', 'footer-rights': 'All rights reserved', 'footer-event': 'Event',
-    'lb-close': 'ESC · CLOSE'
+    nav_home:'Home', nav_familia:'Family', nav_aniversariante:'Bar-Mitzvah Boy', nav_convidados:'Guests',
+    hero_eyebrow:'Bar-Mitzvah · Men in Black · 2026',
+    hero_subtitle:'An unforgettable night captured forever',
+    hero_date:'April 18, 2026 · Bar-Mitzvah',
+    scroll:'Scroll',
+    highlights_label:'Slideshow', highlights_title:'HIGHLIGHTS', highlights_sub:'The best moments of the night',
+    album_label:'Full Album', album_title:'GALLERY', album_sub:'Every moment, every emotion',
+    tab_tudo:'All', tab_familia:'Family', tab_recepcao:'Reception', tab_convidados:'Guests',
+    tab_discurso:'Speech', tab_pista:'Dance Floor', tab_decoracao:'Decoration',
+    contact_label:'Contact', contact_title:'GET IN TOUCH',
+    footer_slogan:'Photographing memories that last forever',
+    familia_title:'FAMILY', familia_h2:'The Pillars of Everything',
+    familia_p1:'Family is the first home we know — the place where we learn to love, to grow, and to become who we are. On this special night, every hug and every smile told a story.',
+    familia_p2:"Being surrounded by those who love us unconditionally is life's greatest gift. Elad's Bar-Mitzvah confirmed that he will never be alone on this journey.",
+    familia_quote:'"Family is where life begins and love never ends."',
+    gallery_familia:'Gallery · Family',
+    aniv_title:'ELAD LYRON', aniv_h2:'The Star of the Night',
+    aniv_p1:"Elad Lyron arrived at one of the most important moments of his life with unique elegance. Embracing the Men in Black theme with all his personality, he showed the world he is ready.",
+    aniv_p2:"With eyes shining with emotion and a smile that lit up every corner of the hall, Elad celebrated not just his 13 years, but everything he built with dedication, faith and love.",
+    aniv_quote:'"Today you are not just older — you are greater, stronger, more yourself."',
+    gallery_aniv:'Gallery · Bar-Mitzvah Boy',
+    conv_title:'GUESTS', conv_h2:'The Joy of Every Presence',
+    conv_p1:"A celebration is only truly special when surrounded by the right people. Every guest brought a story, a bond, a part of Elad's journey.",
+    conv_p2:"Smiling faces, endless dancing and emotional conversations filled every moment. The energy of that night was fueled by the genuine love of everyone present.",
+    conv_quote:'"Multiplied joy is the most beautiful of all."',
+    gallery_conv:'Gallery · Guests'
   }
 };
 
+// ─── STATE ────────────────────────────────────────────────────────
 let currentLang = 'pt';
+let slideshowIndex = 0;
+let slideshowTimer;
+let lbImages = [], lbIndex = 0;
+const slideshows = {};
 
-function applyTranslations(lang) {
+// ─── INIT ─────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2000);
+  buildMainSlideshow();
+  buildGalleries();
+  buildHScrolls();
+  setLang('pt');
+  startSlideshowAuto('mainSlideshow');
+});
+
+// Scroll header
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Cursor
+document.addEventListener('mousemove', e => {
+  document.getElementById('cursor').style.left = e.clientX + 'px';
+  document.getElementById('cursor').style.top = e.clientY + 'px';
+  setTimeout(() => {
+    document.getElementById('cursor-ring').style.left = e.clientX + 'px';
+    document.getElementById('cursor-ring').style.top = e.clientY + 'px';
+  }, 60);
+});
+
+// ─── PAGE NAVIGATION ─────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── MOBILE NAV ───────────────────────────────────────────────────
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ─── LANGUAGE ─────────────────────────────────────────────────────
+function setLang(lang) {
   currentLang = lang;
-  const t = translations[lang];
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === lang.toUpperCase());
+  });
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) el.innerHTML = t[key];
+    if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
   });
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.lang === lang);
-  });
-  document.documentElement.lang = lang;
 }
 
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => applyTranslations(btn.dataset.lang));
-});
-
-// ============================================================
-// Page Navigation
-// ============================================================
-function navigateTo(pageId) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + pageId).classList.add('active');
-  document.querySelectorAll('.nav-link').forEach(l => {
-    l.classList.toggle('active', l.dataset.page === pageId);
+// ─── MAIN SLIDESHOW ───────────────────────────────────────────────
+function buildMainSlideshow() {
+  const container = document.getElementById('mainSlideshow');
+  const dots = document.getElementById('mainSlideshowDots');
+  document.getElementById('mainTotal').textContent = photos.highlights.length;
+  photos.highlights.forEach((src, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'slide' + (i === 0 ? ' active' : '');
+    slide.innerHTML = `<img src="${src}" alt="Destaque ${i+1}" loading="lazy"><div class="slide-overlay"></div>`;
+    container.insertBefore(slide, container.querySelector('.slide-arrow'));
+    const dot = document.createElement('div');
+    dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide('mainSlideshow', i);
+    dots.appendChild(dot);
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  // close mobile menu
-  document.getElementById('mobile-menu').classList.remove('open');
+  slideshows['mainSlideshow'] = { index: 0, total: photos.highlights.length };
 }
 
-document.querySelectorAll('[data-page]').forEach(el => {
-  el.addEventListener('click', e => {
-    e.preventDefault();
-    navigateTo(el.dataset.page);
-  });
-});
-
-// ============================================================
-// Hamburger
-// ============================================================
-document.getElementById('hamburger').addEventListener('click', () => {
-  document.getElementById('mobile-menu').classList.toggle('open');
-});
-
-// ============================================================
-// Tabs
-// ============================================================
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const container = btn.closest('.section') || btn.closest('.page');
-    container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    const target = document.getElementById(btn.dataset.tab);
-    if (target) target.classList.add('active');
-  });
-});
-
-// ============================================================
-// Lightbox
-// ============================================================
-let lbImages = [];
-let lbIndex = 0;
-
-function openLightbox(src, galleryEl) {
-  if (!src || src.startsWith('REPLACE_') || src.startsWith('data:')) return;
-  const lightbox = document.getElementById('lightbox');
-  // collect gallery images
-  if (galleryEl) {
-    lbImages = Array.from(galleryEl.querySelectorAll('[data-lb]'))
-      .map(el => el.dataset.lb)
-      .filter(s => s && !s.startsWith('REPLACE_') && !s.startsWith('data:'));
-    lbIndex = lbImages.indexOf(src);
-    if (lbIndex === -1) lbIndex = 0;
-  } else {
-    lbImages = [src];
-    lbIndex = 0;
+function goToSlide(id, idx) {
+  const container = document.getElementById(id);
+  const slides = container.querySelectorAll('.slide');
+  const dots = container.parentElement ? container.querySelectorAll('.slide-dot') : [];
+  const dotsEl = document.getElementById(id + 'Dots');
+  const dotsArr = dotsEl ? dotsEl.querySelectorAll('.slide-dot') : [];
+  slides.forEach(s => s.classList.remove('active'));
+  slides[idx].classList.add('active');
+  dotsArr.forEach(d => d.classList.remove('active'));
+  if (dotsArr[idx]) dotsArr[idx].classList.add('active');
+  const currEl = document.getElementById(id.replace('Slideshow','') + 'Current');
+  if (document.getElementById('mainCurrent') && id === 'mainSlideshow') {
+    document.getElementById('mainCurrent').textContent = idx + 1;
   }
-  document.getElementById('lb-img').src = lbImages[lbIndex];
-  lightbox.classList.add('open');
+  slideshows[id].index = idx;
+}
+
+function slideNext(id) {
+  const s = slideshows[id];
+  goToSlide(id, (s.index + 1) % s.total);
+}
+function slidePrev(id) {
+  const s = slideshows[id];
+  goToSlide(id, (s.index - 1 + s.total) % s.total);
+}
+
+function startSlideshowAuto(id) {
+  setInterval(() => slideNext(id), 4500);
+}
+
+// ─── GALLERY TABS ─────────────────────────────────────────────────
+function buildGalleries() {
+  const map = {
+    'tudo': [...photos.familia, ...photos.recepcao, ...photos.convidados, ...photos.discurso, ...photos.pista, ...photos.decoracao, ...photos.aniversariante],
+    'familia-tab': photos.familia,
+    'recepcao': photos.recepcao,
+    'convidados-tab': photos.convidados,
+    'discurso': photos.discurso,
+    'pista': photos.pista,
+    'decoracao': photos.decoracao
+  };
+  Object.entries(map).forEach(([key, imgs]) => {
+    const grid = document.getElementById('grid-' + key);
+    imgs.forEach((src, i) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+      item.onclick = () => openLightbox(imgs, i);
+      grid.appendChild(item);
+    });
+  });
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── HSCROLLS ─────────────────────────────────────────────────────
+function buildHScrolls() {
+  const map = {
+    'familia': photos.familia,
+    'aniversariante': photos.aniversariante,
+    'convidados': photos.convidados
+  };
+  Object.entries(map).forEach(([key, imgs]) => {
+    const wrap = document.getElementById('hscroll-' + key);
+    if (!wrap) return;
+    imgs.forEach((src, i) => {
+      const img = document.createElement('img');
+      img.src = src; img.alt = ''; img.loading = 'lazy';
+      img.onclick = () => openLightbox(imgs, i);
+      wrap.appendChild(img);
+    });
+  });
+}
+
+// ─── LIGHTBOX ─────────────────────────────────────────────────────
+function openLightbox(imgs, idx) {
+  lbImages = imgs; lbIndex = idx;
+  document.getElementById('lb-img').src = imgs[idx];
+  document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
 }
-
-function lbNavigate(dir) {
-  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
-  document.getElementById('lb-img').src = lbImages[lbIndex];
-}
-
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('lb-prev').addEventListener('click', () => lbNavigate(-1));
-document.getElementById('lb-next').addEventListener('click', () => lbNavigate(1));
-document.getElementById('lightbox').addEventListener('click', e => {
-  if (e.target === document.getElementById('lightbox')) closeLightbox();
-});
+document.getElementById('lb-close').onclick = closeLightbox;
+document.getElementById('lightbox').onclick = e => { if (e.target === document.getElementById('lightbox')) closeLightbox(); };
+document.getElementById('lb-prev').onclick = e => { e.stopPropagation(); lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; document.getElementById('lb-img').src = lbImages[lbIndex]; };
+document.getElementById('lb-next').onclick = e => { e.stopPropagation(); lbIndex = (lbIndex + 1) % lbImages.length; document.getElementById('lb-img').src = lbImages[lbIndex]; };
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') lbNavigate(-1);
-  if (e.key === 'ArrowRight') lbNavigate(1);
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+  }
 });
-
-document.querySelectorAll('[data-lb]').forEach(el => {
-  el.addEventListener('click', () => {
-    const gallery = el.closest('[data-gallery]') || el.closest('.gallery-grid') || null;
-    openLightbox(el.dataset.lb, gallery);
-  });
-});
-
-// ============================================================
-// Init
-// ============================================================
-applyTranslations('pt');
 </script>
 </body>
 </html>
